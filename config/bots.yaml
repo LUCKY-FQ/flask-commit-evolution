@@ -1,0 +1,14 @@
+# 机器人账号过滤规则（A 维护）
+bot_patterns:
+  - "dependabot[bot]"
+  - "github-actions[bot]"
+  - "pre-commit-ci[bot]"
+  - "codecov[bot]"
+  - "renovate[bot]"
+  - "pallets-automation[bot]"
+
+bot_keywords:
+  - "[bot]"
+
+# 合并提交处理：true 表示不纳入常规提交统计（仍保留原始行并标记 is_merge）
+exclude_merge_commits: true

@@ -1,0 +1,15 @@
+# 分析对象配置（A 维护）
+project: flask
+repositories:
+  - name: flask
+    url: https://github.com/pallets/flask.git
+    default_branch: main
+
+# 数据截止日（含）
+data_cutoff: "2026-11-30"
+
+# 起始日期：null 表示建库以来全量历史；如需截取，改为 "2020-01-01" 并全组同步
+start_date: null
+
+# 时区统一按 UTC 保存原始作者时间
+timezone: "UTC"
