@@ -2,7 +2,7 @@
 
 《开源软件基础》课程大作业。以 GitHub 仓库 [pallets/flask](https://github.com/pallets/flask) 为唯一分析对象，基于其 Git 提交历史，统计并解释项目在提交活动、维护重心、贡献者结构与发布节奏等方面的演化特征。
 
-- 数据截止日：2026-11-30（全量历史；如需截取由组长统一修改 `config/repos.yaml` 并在群内同步）
+- 数据截止日：2026-11-30（全量历史；）
 - 技术栈：Python 3.11+、PyDriller、GitPython、pandas、matplotlib、pytest、GitHub Actions
 
 ## 小组成员与分工
@@ -51,7 +51,7 @@ python src/viz/plot_trends.py
 pytest -q
 ```
 
-## 数据文件约定（12/22 冻结）
+## 数据文件约定
 
 - `commits.csv`：repo、commit_hash、author_name、author_email、author_id、author_date、commit_type（由 B 回填）、lines_added、lines_deleted、files_changed、is_merge
 - `file_changes.csv`：repo、commit_hash、file_path、change_type、lines_added、lines_deleted、is_test_file、is_doc_file
@@ -65,4 +65,4 @@ pytest -q
 2. 提交信息格式：`类型(模块): 说明`，如 `feat(collect): 增加机器人账号过滤`、`test(analyze): 补充分类器边界用例`、`docs(report): 完成贡献者结构章节初稿`。
 3. 每人为自己模块建立 3–5 条 issue 并关联 milestone；PR 描述写 `Closes #编号`。
 4. 不提交 `data/raw/`、`data/processed/`、虚拟环境与 `__pycache__`；结果文件必须能由脚本重新生成。
-5. 模块负责人见 `CODEOWNERS`（上传前把 @占位 替换为真实 GitHub 账号）。
+5. 模块负责人见 `CODEOWNERS`。
