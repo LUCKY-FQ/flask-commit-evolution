@@ -1,0 +1,301 @@
+id,commit_hash,reviewer,second_reviewer,review_type,confidence,notes,second_review_type,second_confidence,second_notes
+1,e3e4f4c2b88ecc32babc714fcc345a978aeee2f0,A,,chore,高,LICENSE 版权年份更新至 2013,,,
+2,c11fe5d00702622f8c31fd72ee1a249c175a0b57,A,,docs,高,重写 PyCharm 运行配置说明并优化截图,,,
+3,0566abc28da9c997a9f7ac7b38066075a7a81cd8,A,,docs,高,测试文档示例改用 flaskr.app 设置数据库,,,
+4,b394a994e6d632643d0061e0e67772f076925951,A,C,chore,中,延后 __version__ 弃用警告中的移除版本,chore,中,更新__version__弃用警告中的移除版本至3.2
+5,024fbe5a6076d0f3f793cd4a66d0b50decdb2a1a,A,,ci,中,撤回 tox 的 simplejson 测试目标及配套断言,,,
+6,a94e767acb499bc7c86844d502fd799e3360c534,A,,feat,中,group 默认创建 AppGroup 子组,,,
+7,399ac3c54fff4cb9d5c4673ce98e409a562b5745,A,,docs,高,CHANGES 补记最低依赖版本及运行行为,,,
+8,cff35237efea11c4bbc8c2fc75e24cbea30b26ce,A,,test,高,路径断言用 os.path.join 兼容不同平台,,,
+9,0f3f476dcfd2974aa73a3c741e0f6d94d662885e,A,,docs,高,纠正会话类文档字符串中的分词,,,
+10,4affedec356ad8c9e6a107578f03fc7f5c615064,A,,test,高,增加 URL 空格编码为 %20 的断言,,,
+11,ba33500b82abb1d8156db56b4dc9fb7616eae18d,A,,docs,中,为更新日志添加 1.1 未发布章节,,,
+12,ed9775fb77bc2291473c176937326aadd435f73c,A,,fix,高,捕获创建 URL 适配器时抛出的 HTTPException,,,
+13,ba868d681aac8273ad785ebf28f4a043b737ab78,A,,chore,中,调整 Sphinx 配置及图标资源命名,,,
+14,2b4761599873e08a21d835427269a84def0d4ea6,A,,docs,高,修正响应处理说明中的拼写和逗号,,,
+15,9d899cd63e539b92262bbc6f101e7b5408bb31fc,A,,docs,高,更正说明中的示例应用包名,,,
+16,e4c712ffd2682f963906e1d0d27e67b7f83d95ce,A,,chore,中,升级和发布脚本采用兼容 Python 3 的打印语法,,,
+17,d88c08e56f7398206596129036b8f101be11cba0,A,,docs,高,补充 from_object 仅加载大写属性的说明,,,
+18,5da2c00419d09ce2d3488263036ffd14563fb05a,A,,test,高,测试改用原生 assert 并移除断言封装,,,
+19,48766754b8e8a16bfb075229eaaf88643c958c4e,A,,ci,中,mypy 自动检查范围纳入 tests/typing,,,
+20,77d887526d9776b15acbb43f31d00148debf0db9,A,,test,高,重命名临时模块目录夹具及其引用,,,
+21,ce4f81f1c235dad3667885398794112690fa0462,A,C,docs,高,统一教程中 SQLite3 的大小写,docs,高,更正教程中SQLite3的大小写
+22,d4d75701bc1ea02a0e9b7e3e0d1aee777bd59116,A,,chore,高,安装包列表补入 flask.ext,,,
+23,40fad2ece80e8bf6784e137028645fa66a3cd9c2,A,,docs,中,更新最低 Python 版本说明并同步撤下 2.5 测试,,,
+24,ab5492418694b5cc14601a953084d61f47785ea4,A,,fix,中,更正文档主题 CSS 中失效的 Georgia 字体名,,,
+25,a82cc31af847de7250cd489f6080802ce3f5236e,A,,docs,高,更新日志补记装饰器工厂的类型改进,,,
+26,0c7cbe2d1186f53efcd0da0589a2eaf0382e4d39,A,,chore,高,打包改由 setup.cfg 读取版本属性,,,
+27,79ac96f1239601eb12f6f69fcb3ce6cb269ac5fb,A,C,docs,中,调整生成文档中类型提示的显示位置,docs,高,Sphinx将类型提示放入描述段
+28,486c1089b0ce968b74e81649cdceb0e158157036,A,,refactor,高,from_json 复用 from_mapping 处理配置键,,,
+29,a31e6b73469cb2bf7eb8f70b5ff21f710fd2e23c,A,,test,高,删除异常 Host 请求环境的测试,,,
+30,7320e311a0a3f190351173f8be90cab31dadbf73,A,,chore,高,项目版本升至 3.0.3 并开启日志章节,,,
+31,824e548036096c835735b5655513fe291d9560bc,A,C,ci,高,Azure 流水线加入 Python 3.8,ci,高,Azure矩阵加入Python3.8并同步tox任务
+32,96d81c297adddf034c8eef6b2c76cbd9181d6d22,A,,refactor,高,将迁移脚本的语法树处理与文件读写分离,,,
+33,3f51a09db4673c45f19cf1dcdbe04212ac7de890,A,,fix,中,修正 itsdangerous 中 JSON 模块的导入名,,,
+34,d7d21f55596b141ae6ca3cc1a52e9b5be9d474eb,A,,docs,高,调整部署指南目录中 mod_wsgi 的位置,,,
+35,2f601248941c7a90ed62f2bd5adbb04c402e2d4e,A,C,refactor,中,移除 AppGroup 冗余的初始化方法,refactor,中,删除仅调用父类初始化的AppGroup构造器
+36,253570784cdcc85d82142128ce33e3b9d8f8db14,A,C,fix,高,CLI 查找命令时向标准错误输出应用加载失败原因,fix,高,CLI捕获NoAppException后向标准错误显示此前被吞掉的原因
+37,b4ffa4d9ac9cd652e94a97fa633f021d2f934582,A,,feat,中,升级脚本新增识别显式 name 参数的写法,,,
+38,d76d68cd381df4a8c3e2e636c98b5bfa02ab37e4,A,,docs,高,修订 jsonify 格式化输出的触发条件说明,,,
+39,4fec712f329ceecd38729af6404a2c32aed83648,A,,chore,高,开启 3.2.0 开发版本并更新日志,,,
+40,bb3217b35017f269e3ce411bf070904e3858d307,A,,chore,高,tox 依赖从 3.23.1 升至 3.24.1,,,
+41,29ba05f5be60594f913f1f9bb74976528873fcb8,A,,docs,高,修正测试指南中 disable 的语法,,,
+42,ed16ae2183ad44a7ba89aedd331a180455ed0836,A,,fix,高,静态目录缺失时仍注册路由以适配 GAE,,,
+43,57f9623b0835cbae06b25d7329cda480539049c3,A,,docs,高,快速入门增设 HTML 转义章节,,,
+44,85c35bd6155e14f5c0829a88533d13321408bda5,A,,docs,高,修正 ASGI 指南的适配器链接语法,,,
+45,2a6579430649d6514384ca592730c6995e140c43,A,,fix,高,修复 Windows 下 safe_join 的路径拼接,,,
+46,38f02e04f4765a2820a2ed4f63ac757598cb02e4,A,C,chore,高,删除打包元数据中的作者字段,chore,高,删除pyproject中的作者元数据
+47,54519ef028660da63c3b2bab51c1f18e7b7c9fa2,A,,docs,高,补充通用异常处理器的匹配行为说明,,,
+48,1e6c5f0975d2ddef4430294c555b1deebb18f93b,A,,docs,高,API 文档介绍 flask.ext 扩展导入机制,,,
+49,1e5dd430223369d13ea94ffffe22bca53a98e730,A,,refactor,高,集中注册错误处理器时的参数校验,,,
+50,90e3906d02780c47e813649b1e282bfd279d7cb1,A,,test,高,修正测试中的异常构造并关闭响应,,,
+51,f3dd3da59e269cdf50839d9b0e86fa2849516483,A,,docs,高,改写文档前言及内容概述,,,
+52,cb6272ccc8a836b402d518cf1f90328cf06cd7ea,A,C,docs,高,更新贡献指南的 Discord 等链接,docs,高,批量更新贡献指南和教程的外部链接
+53,292c7e5c5db14824a23bbd6fdfe69f62015aee20,A,C,chore,高,标记 2.2.0 正式版本和发布日期,chore,高,将2.2.0.dev0改为正式版本并记录发布日期
+54,26dac4fd77c9f73a552618597e24f324837c10a1,A,C,ci,高,Azure 测试任务改名为 Tests,ci,高,Azure流水线作业改名为Tests
+55,f8cdc78ce10f32a46390799e7ac16d231fb35803,A,,refactor,中,移除已有标准库替代的弃用函数 total_seconds,,,
+56,7169f44d8801709ebf7a5819d05cfd1201d5429b,A,,ci,高,调整 Travis 安装 tox 的方式及测试命令范围,,,
+57,5689ef36398c8f5a85bfe2335875560f6614f3b8,A,,docs,高,修正请求上下文文档的重复介词,,,
+58,f2ef7a553e800989f5e7c4ed4487dfd011c6dd40,A,,fix,高,调整主机校验及路由绑定以兼容 Werkzeug 3.2,,,
+59,8e589daaf2cec6a10262b8ff88801127f2fa14fd,A,,fix,高,解除模板全局函数被错误限定为无参的类型约束,,,
+60,ee69fb58906818f50a2afe71e4ecde7af96b791a,A,,docs,高,增写 Flask 扩展开发指南并加入目录,,,
+61,06ec917ddedc618944670b39ccd5f4cb862882b2,A,,fix,中,模板 JSON 仅转义紧跟小于号的斜杠,,,
+62,1c3b53c5db3c9c0f7a1f1650b020e6302705395b,A,,docs,高,新增使用 asgiref 部署的指南,,,
+63,9c82840f5256e8aca82c26ab4025712e5c928977,A,,test,高,增补扩展导入钩子用例和模块缓存清理,,,
+64,01b992b1a1482246d705ffe3b3d0dd7816f0456b,A,C,ci,高,Travis 测试矩阵新增 Python 3.6 环境,ci,高,Travis和tox加入3.6并适配异常子类断言
+65,28ffe153490c2a58919835bf0f9828958795871f,A,,docs,高,删去 url_for 注入说明中的重复副词,,,
+66,c0f42a0978d804237d7bd540f81dcdbc1643ea7f,A,C,ci,中,测试运行脚本增加 Python 解释器声明,test,中,为run-tests.py添加Python解释器行以便直接运行
+67,62e7f5cea62c5fc735c1993c3c11a29825b71966,A,,ci,高,Makefile 的文档上传任务改用 rsync,,,
+68,4bea6bbe6d2200dfdbcca3dfc2fe561488c82a8e,A,C,fix,高,避免 Python 3 中异常字符串返回编码后的字节,fix,高,去掉消息的字节编码并使用兼容装饰器保证Python3返回字符串
+69,8bb71852849907d1b67ba7514cf1812348e11b44,A,,fix,高,对非法视图返回值直接报出实际类型和允许类型,,,
+70,f9846b905528fe9f6eecca86faf47d3a775f1b3b,A,,docs,高,列出 Python 3 最低版本和所需依赖,,,
+71,564bb27efa8638c40e1dcfdccda5832ba42e9929,A,C,fix,中,客户端自行处理弃用的 as_tuple 参数以兼容 Werkzeug,fix,中,未指定as_tuple时停止向Werkzeug传递该参数以兼容新版
+72,2a2a11b0634df4932eb0b4113009759ce4d1754a,A,C,feat,高,允许通过 url_map_class 定制路由映射,feat,高,引入可覆盖的url_map_class用于构造路由表
+73,72dfb67828be9da6407a3199782bd2e2ad2d44ff,A,,docs,高,README 补充贡献指南入口,,,
+74,070a0c1c759e686ac03e9cdfca64b116665df6d4,A,,docs,高,清理 HTML 常见问题中的过时描述,,,
+75,9248a7baca5bc616a60f9b63b525e872fbfddef2,A,,fix,高,视图返回 None 时抛出异常以免生成空响应,,,
+76,20a542fc8ac6dadbcbac92e84fb554e00ccc897a,A,,docs,高,将适配器文档中的 UR 更正为 URL,,,
+77,7689f98403e2c0b0bc8d1031e60f8cff2620e86a,A,,chore,高,最低 Python 版本升至 3.11 并清理兼容代码,,,
+78,8646edca6f47e2cd57464081b3911218d4734f8d,A,,fix,高,补齐会话访问及变更时的 Vary 响应头,,,
+79,24df8fc89d5659d041b91b30a2ada9de49ec2264,A,,docs,高,命令行文档恢复 run --debug 示例,,,
+80,16b101edb6c10a984b0f2960feeeca5a458845a1,A,,chore,高,更新 setup.py 版本并开启 0.7 日志,,,
+81,9409be6e34e153bfdb0aac2c9eb7f60110109172,A,,feat,中,新增同名重复注册同一蓝图时的警告,,,
+82,51042f4c9f2c68a63ad5b8ee3000a52518a4b87b,A,,test,高,引用计数测试改从上下文栈顶取请求并返回响应,,,
+83,ad011bc32d7b9160354efafcd43e20f7042a6a13,A,,docs,高,统一更新日志中配置项的行内代码标记,,,
+84,1762ea5a2bee7539381c701c4d1534c4af9c2e37,A,C,docs,高,补全 HTML5 参考链接的 RST 声明,docs,高,为HTML常见问题中的链接补齐rst引用标记
+85,18673ba370e6744049aa2622b5973506d80659e0,A,,feat,高,会话序列化新增 UUID 编解码及往返验证,,,
+86,fd8b95952c3891c402b18d1d35c6a2d263b8c6fb,A,,test,高,增加 JSON 标签往返、自定义及冲突用例,,,
+87,3666a584fd24dc14585648f215a82ce1e8b71baa,A,,fix,高,仅拆解元组以免列表被误当作响应参数,,,
+88,34e6933832f16a2031691b7397e42d9d157bd054,A,,docs,高,更新日志补记无闪现消息时保留会话的行为,,,
+89,5e1b1030e8edecb0c9652f2a406933c049ea2397,A,,feat,高,新增自动 OPTIONS 处理并验证 Allow 方法集合,,,
+90,80268a408b981254bbf2bd318aaade9a21a281ef,A,,docs,高,部署指南新增代理环境请求头处理说明,,,
+91,725f391399ffd4a59512d3933a78ceac715ba1a1,A,,docs,高,安装指南末尾添加快速入门链接,,,
+92,287905e67c2f22df3c3055a0cca025931726cd02,A,,test,高,扩展测试使用 six.reload_module 兼容 Python 3,,,
+93,cf1641e5beec1ec11f418fa6e775fc44b9410180,A,,feat,高,定义视图返回元组中的状态和响应头语义,,,
+94,bbd9c2f10011be9f9e2b1857bc863d923459154f,A,,fix,高,未截去命名空间时补赋原键名避免未初始化,,,
+95,491d331e6e0a7915c9e6d9b3287688ac7a3f56ca,A,C,feat,高,命令行和应用启动时支持通过 dotenv 加载环境文件,feat,高,通过dotenv查找并加载.env和.flaskenv环境变量
+96,d43bfb261a0cb562fdfec6d94768c80d95844578,A,C,test,高,为 Python 2.6 测试基类补齐实例类型断言,test,高,给旧版Python的测试基类补充assertIsInstance
+97,52fa195d459a70f8ef73e954b20a9512b2f5001b,A,,docs,高,更正教程及源码注释中的拼写,,,
+98,d17b6d738a0e9f8a3dcf4996a65de6e3347acae6,A,,docs,高,更新测试指南中临时数据库的配置引用,,,
+99,b81f72070ec0dc2bede09eedea3d0b0360887720,A,C,docs,高,移除 API 文档失效引用并调整代码块,docs,高,限定Headers引用路径并补齐文档代码块标记
+100,aa6d4c3e92bd11a7d449f49f524e54bbb88b89c0,A,C,docs,高,路径分派文档示例改用 shift_path_info,docs,高,按路径分发的文档示例改用shift_path_info
+101,2bd7aed1a4e257b00df4282b96e7e96edc4567f6,B,,refactor,中,删除弃用的 Config.from_json，示例改走已有的 from_file。,,,
+102,cd6ec4094730156f27c69b327916e19f6c1c4b2f,B,,feat,中,迁移脚本新增调用链拼接逻辑，测试覆盖扩展属性调用。,,,
+103,46e7bc70833e803657726aaff7c63ca4f4865c79,B,A,fix,中,run 显式收到 None 时恢复回环地址和端口 5000。,fix,中,主机或端口显式传 None 时回退至默认值
+104,a4f63e0390e4f9aba543514d16479ce6f40e46be,B,,chore,高,将版本推进到 2.1.3.dev0 并开启未发布章节。,,,
+105,aff21fd8bc4d168caf481de87bb5447adccd18ad,B,A,docs,高,修订 loads 文档中 kwargs 指向的 JSON 函数。,docs,高,纠正 loads 参数说明中指向 dumps 的引用
+106,06112a555a9398701d3269253355c214791e1eca,B,,docs,高,教程两处列表项示例补齐 li 结束标签。,,,
+107,5d31ce1031e8ca24dc908c319567a76110edd87e,B,,docs,高,测试指南将查询参数名称改为 query_string。,,,
+108,cf5525f98a2a9a15f6bb93b050dfd43f2bd90d97,B,,feat,高,增加 test_cli_runner，可直接调用应用的 CLI。,,,
+109,90a50f8b51bdd71d9f2b1fd82352628cfd681898,B,,feat,高,新增 get_namespace 按前缀筛选配置并可转小写。,,,
+110,4c76607553e92f6e1b03930e053cc7078fc32f8d,B,A,chore,中,为 0.6.1 正式发布填写发布日期。,chore,中,在更新日志中确定 0.6.1 发布日期
+111,d53d5c732bf794b965d15458f8e578fe51864a26,B,,feat,高,定义并在渲染前发送带模板和上下文的信号。,,,
+112,6fb1101f7075b4ff8197f3ef3b9fecfa41dc34ee,B,,chore,高,更新开发版本号并创建 2.0.1 未发布章节。,,,
+113,eb42655c46f8a598f2e0ead624ba5a65a8a66e90,B,,refactor,高,删掉旧 Werkzeug 兼容分支，简化异常显示条件。,,,
+114,bb99158c870a2d761f1349af02ef1decf0d10c7b,B,,refactor,高,遍历命名空间时直接取键，省去未使用的值。,,,
+115,cb61696b47e48a84d42391e58c1bc2f926d4018f,B,,docs,高,修正应用上下文文档的介词搭配。,,,
+116,4a6f932610b3e3b7858017ab1cc4c20bd99ee008,B,,docs,高,修正安装教程中 then 的拼写。,,,
+117,1b753cb1b1764de5bf3afe1f96032362208febc6,B,,chore,高,增加 six 依赖并预留兼容模块。,,,
+118,e6f9d2b41417b442946acfede9200d361ac401cc,B,,docs,高,调整 flaskr 教程章节和可安装应用的导入说明。,,,
+119,2b103134cf165ba453d5492e1a73b57b1e5bef1e,B,,docs,中,修正文档构建脚本显示的子模块初始化提示。,,,
+120,86175054d63df56c4f3c79108d363ef5e127e440,B,,docs,高,补充蓝图 API 和 BlueprintSetupState 说明。,,,
+121,182ee31503ea8a9eefd0d7063bd7fbdde991e13b,B,,docs,高,新增配置管理章节，说明启动时加载配置。,,,
+122,62a6aabc8db72f2e606529d6e9b2146596b0d515,B,,docs,高,修正问题模板中误写为 Jinja 的项目名。,,,
+123,182ce3dd15dfa3537391c3efaf9c3ff407d134d4,B,A,chore,高,加入开发容器配置和环境初始化脚本。,chore,高,新增开发容器镜像与编辑器环境配置
+124,d838f1c91815510ecf98131a83541847a751efa8,B,,docs,高,明确快速入门中视图可返回的元组形式。,,,
+125,44c025f552075175fc8335f327c0e825e05527dc,B,,docs,高,在 test_client 文档字符串中演示构造参数透传。,,,
+126,362cf493c42deaa417aa42a402852679ac349a4d,B,,docs,高,仅在变更记录中说明已移除的模板加载器接口。,,,
+127,0719ad5f4fa7d52d38706b3ee60ef91dcfbaa98d,B,,docs,高,扩展开发指南改写包命名及导入重定向说明。,,,
+128,00c5b7a937b63378394fc6fc576aa6c27106d6d6,B,,feat,高,提供可重写的 create_jinja_loader 钩子。,,,
+129,77af942b982a3b07669362cc6bc223026bf039cd,B,,docs,高,统一注释和文档字符串中的 Flask 大小写。,,,
+130,521398d5e79b4a2b910815a2870d39d8182a6cc2,B,A,docs,高,README 补空行分隔内容。,docs,高,为 README 首尾补上空行
+131,9491bf8695be9b24036b3d966d9c43b46f0ddc23,B,,refactor,高,清除弃用的 error_handlers 属性及其底层字典。,,,
+132,c7da8c2aa3a923fc620ad480a8831a8a0f21ab37,B,,refactor,中,仅为 sansio 应用方法补 None 返回注解。,,,
+133,a993a314fe7be148747cf804167d45f2ea8bf18e,B,A,refactor,中,移除模板模块未使用的 FileSystemLoader 导入。,refactor,中,清理模板模块未使用的 FileSystemLoader 导入
+134,ffc68840f821fb0a4c41a7b2b4eaad6d71f539b7,B,,chore,高,发布 1.1.1，同步日期、版本号与项目链接。,,,
+135,d338dc8a1369d56cc998c9688ae9e818ba9a5df5,B,,docs,高,统一部署文档的文件名和扩展名标记。,,,
+136,2b58e6120ceadf363d12cc12889bfc79c18d5066,B,A,docs,高,澄清许可要求适用于扩展本身。,docs,高,澄清许可要求针对扩展本身
+137,22816b1d3d6db4dbcecf8c07c8e54a0ad2a8d28b,B,,ci,高,Travis 矩阵移除 Python 2.5 和预装 simplejson 步骤。,,,
+138,5f8c850895dc879379d5fe0df9e1713f4e00694c,B,A,docs,高,快速入门新增扩展介绍和 SQLAlchemy 示例。,docs,高,快速入门增加扩展使用介绍
+139,c1c20ac108bab9daea0c4741e19a68a2186db6e3,B,,docs,高,重写扩展开发指南中的数据库连接管理示例。,,,
+140,8b974eb35523fde507055a27f70484133bb21b79,B,,docs,高,增加第三方调试器下关闭 debug 的提示。,,,
+141,55f9af72e35449718d405cc140c4705c12239ff2,B,,docs,高,延迟回调示例补上 after_this_request 导入。,,,
+142,e41bf1e18104bfc2e482aa9f066c3ee7793666b4,B,,chore,高,仅按 PEP8 删除测试文件多余空行。,,,
+143,4cb311b9455375f6497e7ecb6c931e09b1917d60,B,A,feat,高,扩展迁移脚本新增函数调用改写步骤与示例测试。,feat,高,迁移脚本新增改写扩展函数调用的能力
+144,dcf21989dc71f4ab93ceaf0627e40c516462bd8c,B,A,feat,高,引入 View.as_view 和按方法分派的类视图。,feat,高,新增基于类的视图及对应的路由支持
+145,0832e77b145b226bac4ee82144221800a0f7d34a,B,,fix,高,依据回溯区分模块内部导入错误，避免误报应用不存在。,,,
+146,e9d1fc47bf42bb13fce8799ad7727206610a7eb4,B,A,docs,高,快速入门改用 flask 命令和 python -m 演示启动。,docs,高,更新快速入门启动示例并加入命令行指南
+147,71dae377330109455ed26d1eb912e243125e3007,B,,test,高,将回归测试类改为独立函数并使用 pytest.fail。,,,
+148,4d73ef1a194a4280d437db5cbc9ceb8850e99e1f,B,,test,高,测试辅助断言增加可选 msg 并传给 assertTrue。,,,
+149,ba118b4543bbc87cdb9dbe8297029ddddfe8958f,B,A,docs,高,调整错误处理文档标题和代码块格式。,docs,高,统一异常处理指南标题层级与代码块格式
+150,8ca7fc47d0c9036f12ca628aabccb44a8dc3858d,B,,docs,高,从示例 README 删除重复的手动初始化数据库步骤。,,,
+151,b8aca21a392c367522eedb93f248f68005c84908,B,,fix,中,针对 #1911 取消优先导入 simplejson，统一使用 itsdangerous.json。,,,
+152,4e8787b915dec0f6861292b2fccba640c632a46e,B,,ci,高,工作流增加最低版本及开发版依赖测试矩阵。,,,
+153,593b003b5ca40e4a4a7d2a4319afaad91eac5c62,B,,docs,高,修改安装说明中激活环境的提示语。,,,
+154,fe55f92cdc575d00204a134b2d556c1053e1ed4e,B,,ci,高,将完整 Python 版本纳入 Actions 的预提交缓存键。,,,
+155,92f63a1c1d483c1a1636efb20cadb1c2932b33ff,B,,docs,高,仅改测试函数文档字符串的引号。,,,
+156,3d146548c7e687b1938c66df12082a1ab037c75d,B,,ci,中,Makefile 改为调用新脚本自动执行发布流程。,,,
+157,fc2caa4b9c75a6ee8569495008efd1f37c27a8cb,B,,test,高,将测试套件的裸断言统一换成 self.assert_。,,,
+158,04b90f5ad47d04bace76c18f634d54b0da4b91ce,B,,chore,高,调整打包脚本中审计结果的打印语法。,,,
+159,d094d5b6fc86a26680a8c496f719c4d711fcd766,B,,test,高,调整测试用 StringIO 子类和断言以兼容 Python 3.3。,,,
+160,b707bf443afe856b77e09b7a41592f10d46e02df,B,A,fix,高,删除会话 Cookie 时也传递配置的 HttpOnly 标志。,fix,高,删除会话 Cookie 时保留 HttpOnly 标志
+161,213afec771a92e20516e5ea468bdd2186915f186,B,,docs,中,更正变更日志的版本和后缀，同步文档引用与发布脚本路径。,,,
+162,557a053e3b2b43ec2a54298c952ce67fd0d27936,B,,docs,高,把调试模式下 500 处理器的提示移到示例前。,,,
+163,9ecbd20286aebcd2040cf7463d5288726787c1f3,B,,docs,高,文档字符串将模板源码参数名改为 source。,,,
+164,b1c0951ad690a83e49bfd005853a7b09cdb44cb0,B,A,test,高,把 limit_loader 等共享夹具迁至 conftest.py。,test,高,将共享 pytest 夹具移入 conftest.py
+165,a01e8b49ca66608f0bd46134ff02deeb5724c799,B,,feat,高,新增模板上下文处理器列表及注册逻辑，默认注入请求等对象。,,,
+166,41952d2b259efdd89634aef7f47afc4cef6e7190,B,,fix,中,请求 JSON 解码时读取并传入原先忽略的 charset。,,,
+167,136dbf7de014dda29f3af89d1ba4fd4f4620e25c,B,,test,高,测试蓝图局部与应用全局上下文处理器的作用范围。,,,
+168,aca7d5637d0c1c95b961e3396039869c6e981e23,B,,chore,高,更新开发依赖锁定版本和预提交工具版本。,,,
+169,19dcdf4e70e3c57ef647c16c63f6633241c0c946,B,,docs,高,分条说明应用上下文的执行阶段。,,,
+170,3709c4a9a87e6ce8c26dc4a951e1df52ac9ecad0,B,,chore,高,更新 Ruff 钩子名称并清理失效的 noqa 标记。,,,
+171,6e91498e64f3081c9d37f8f6e5fd3e3086de9741,B,,docs,高,为 run 文档添加生产环境使用警告。,,,
+172,ffff509cf07b4791201915f98116aec51eb4a651,B,,docs,高,安装教程示例补充 os 模块导入。,,,
+173,aaa3a0454593ad4dc4c4e4c5e2f19618e181c750,B,A,docs,高,说明 Python 3 下偶发的编码问题。,docs,高,Python 3 指南补充潜在编码问题
+174,0bb8b4f9a1c61fcf473e5ca7a10cc3ed4f30766f,B,,chore,高,为 setup.py 增加包长描述和分类信息。,,,
+175,6dd92ae4b32c336564231e10db12458a8b9261ca,B,,docs,高,扩写教程中的测试范例和调试器使用警告。,,,
+176,a101cfc35be437ad0e4f56da0d92f14c27abda67,B,,fix,高,把空路由默认值转为 None，避免蓝图循环重定向。,,,
+177,2cfdf7a8397d6308bfc6b89760b70c0fbc593440,B,,docs,高,修正 FastCGI 部署说明的冠词及拼写。,,,
+178,ffd9296507db6bfad1339b75c0ccdc7fa030cb67,B,,fix,中,弹出上下文时调用可用的请求 close 方法以释放资源。,,,
+179,64206c13c2bff0220328845db0995f451cefd3b1,B,,refactor,高,直接向 InternalServerError 构造器传入原始异常。,,,
+180,bc662a546ed9028d93482f79314e64beae19a1d6,B,,docs,高,新增编辑器 UTF-8 编码设置说明。,,,
+181,58ad83f37c8f643d6b573ebbedf03a1fc3677c51,B,,fix,高,通过 Base64 恢复会话保存字节串的兼容性。,,,
+182,8246ce6a15d31a6d36d673a4f39be548fd5a3262,B,,docs,高,修正 API 文档中 JSON 的大小写。,,,
+183,2446ca63a8d840a35ea4eac02672b24a6fcf406f,B,A,docs,高,仅修改三处 versionadded 版本标注。,docs,高,将 API 注释中的引入版本从 0.11 改为 1.0
+184,339419117fff06fa89124d04b1921b61b8865d80,B,,docs,高,精简错误处理指南中的 Sentry 用法和示例。,,,
+185,3b9574fec988fca790ffe78b64ef30b22dd3386a,B,,chore,高,同步应用和打包脚本版本至正式版 0.10。,,,
+186,a7b02b3a07ae292ce376df2459eae3ffb4c06d52,B,,fix,高,恢复先加载会话再匹配 URL 的顺序，供转换器读取会话。,,,
+187,01dec1889127a3fc09eaa0dac905559740842992,B,,chore,中,为 2.3.0 开启空的未发布版本章节。,,,
+188,1aa8a54b175ef10a72d3c3d3f4ed112ddc6e2ea6,B,A,test,高,删除内存回归测试的环境变量跳过条件和专用目标。,test,高,移除内存回归测试的条件跳过标记
+189,cc5d6134c76d92134bc555706ca2d02af11e1d35,B,,docs,高,调整教程 CSS 示例颜色值的大小写。,,,
+190,7ed3cba6588fbd585b10e58e15e352e90874732d,B,,ci,中,把电子书转换步骤拆成独立 Make 目标。,,,
+191,e5008386b1a7e0ef3ebb5a4082bf2176d7169ab9,B,A,docs,高,补充 use_evalex 禁止调试器执行代码的说明。,docs,高,说明 use_evalex=False 对调试器的影响
+192,82b7983b2a0262645dd4dcb72c441b7affa816be,B,,fix,高,只在 DEBUG 下把原始异常内容交给 BadRequest。,,,
+193,17a836d49c8d496d50b726132e58749cf2741dd6,B,,docs,中,仅重写上传失败提示中对文件内容和文件名的解释。,,,
+194,d90f0afe39724040d0be92df054e2b1438886134,B,A,test,高,增加 jsonify 关闭填充时的测试路由与验证。,test,高,增加 jsonify 禁用填充时的测试路由
+195,0bb4de1e3ba0c971faba3e2f6815bc9895448940,B,,docs,高,修订 body 和 safe 的行内代码标记。,,,
+196,57b19fda540b596cd211ac864362485e09be203b,B,,docs,高,修正嵌套蓝图示例中路径缺失的引号。,,,
+197,7ee40e9348fba36d57727d7aa58d802b191c0197,B,,docs,高,数据库教程将文件名改正为 flaskr.py。,,,
+198,d48deba27331f11e19599af2a5b6e64476fd90da,B,,docs,高,删除信号文档重复句号。,,,
+199,6606a4a2386a9635b8ad25b4ae6329be783e00b3,B,A,docs,高,重排行宽超限的 RST 文本。,docs,高,拆分进阶前言中过长的 RST 行
+200,6578b493c8c8d5d9b4135cb964dbbc43318cfb12,B,,refactor,中,JSON 失败处理改为委托父类，保留调试时重抛逻辑。,,,
+201,a2ea18693c763c3d61ddf74cdb20fd015d193bd1,C,B,docs,高,调整README中Documentation链接顺序,docs,高,调整 README 中文档链接的位置。
+202,190dd4df86874495f56bb088fbd0cb1d9f0e77a0,C,,fix,中,用明确的字符串和字节迭代器类型纠正ResponseValue声明,,,
+203,f6d5daac468bbdd77a2823133b619a3e3e404b6e,C,,chore,高,开发依赖pre-commit升至2.5.0,,,
+204,fb88d9d0253bffdd67665d2e1b761bd3d9986804,C,B,chore,高,仅清理注释行空白,chore,高,仅删除源码注释行尾空格。
+205,ef0dc1800f7558abbefe070f361b97b9161b2452,C,,feat,高,请求上下文新增手动push和pop且用例验证解绑后无法访问,,,
+206,bbd6c8c791ffa0f9f30f31d17e47e8fe8e587526,C,,docs,高,贡献指南补充pytest-cov命令和报告生成步骤,,,
+207,b7c0e564d4c8ddd82550f2c2958672558c1c657b,C,,docs,高,增写开发与生产环境配置示例,,,
+208,60feecc26c60b8b6ba5349baf8d4cca5cbfed223,C,,docs,高,把配置项表格拆成可链接的说明段落,,,
+209,5d60cce2429e2c7e11e9acc5ea030464bf169f84,C,,docs,高,url_for文档示例改用Python3的with_traceback写法,,,
+210,9df2aefd7f0c3c5d0fc47087da2f51b72cad38fc,C,B,fix,高,限制setattr避免在flask.ext写入含点号的属性并加断言,fix,高,限制扩展属性名不含点号，并增加断言。
+211,da8865bd6425a8f286ffbe73a46437bf4dac8adc,C,B,chore,高,开发和测试依赖同步更新pytest版本,chore,高,同步开发与测试依赖中 pytest 的固定版本。
+212,05c2e7c276ba14c8e8abce4dbb86e0d35c5268ba,C,,docs,高,将gevent部署介绍及链接改为libev,,,
+213,7f8709147435bea69fa15ae0de9a2326ab5dfc41,C,,fix,高,补齐包入口漏导出的appcontext_tearing_down信号,,,
+214,5589915b383a6f53e92f3822c982cce3c4083456,C,B,chore,高,设置2.1.1.dev0并新建未发布记录,chore,高,更新版本号至 2.1.1.dev0，添加未发布章节。
+215,6418551efb1d24320c261b1e24c186d5394e6dcf,C,B,docs,高,修订模型说明的拼写与标点,docs,高,修正应用组织和模型示例中的用词拼写。
+216,da8f88a22eab8195e48fa4ef63c6a3195c860eb0,C,,chore,中,清理已迁往扩展包的OpenID示例及资源,,,
+217,0190b770a1e3339c2cd96e6a44f44083aeeebb54,C,,refactor,高,精简_compat中的跨版本别名和导入,,,
+218,3d03098a97ddc6a908aa4a50c2ef7381f8297d0a,C,,fix,高,示例工厂改用exist_ok以便目录创建失败时抛出异常,,,
+219,fcfd03146011dbb2ab77868b2f56374d51b39d56,C,,docs,高,统一安全头说明中的HTTP及标题大小写,,,
+220,b115b38dbec3598735c57e1f48610cd82b161af1,C,,docs,高,WTForms示例补上PasswordField导入,,,
+221,4532e89efe9ef1161d4cdbd12687dac0c19c49b7,C,,refactor,中,将脚本应用加载逻辑拆为loader回调和make_wsgi_app,,,
+222,b89bf9e6d7555743903ed3820156c3da7a571411,C,,docs,高,补充Blueprint构造参数的文档字符串,,,
+223,637eae548935ad1434459c1afac286c8686abeed,C,,feat,高,为蓝图和应用增加通用HTTPException处理器回退查找,,,
+224,5ecca4c0dae52c7645f9dbda6cbfc32ec76a3498,C,,docs,高,更正文档对blueprints模块的引用,,,
+225,2bf477cfeafd87c69b88e1ec58b5eb67abf756e2,C,,feat,高,jsonify读取新增的JSONIFY_MIMETYPE配置并测试自定义类型,,,
+226,b0105f41cc078b0f505787eebdb382014c685687,C,,docs,高,补充uWSGI根路径挂载和模块名称说明,,,
+227,5c8110de25f08bf20e9fda6611403dc5c59ec849,C,,chore,高,用OrderedDict指定安装元数据中项目链接顺序,,,
+228,2f3c87dcb8492f082a2f3ece444773d9db30171b,C,,docs,高,用fetch和JSON教程替换原jQuery章节,,,
+229,3a80ecc66057d97e3a0ceb40e99ea7bde035381b,C,B,ci,中,新增ext-test任务并自动检出扩展生成tox环境运行测试,ci,高,扩展自动测试脚本生成 tox 配置并汇总结果，增加 Make 入口。
+230,58ecacd271c2a07018cb6f65da164d4bed1e14ea,C,,docs,高,将变更记录中的Roll back改写为Revert,,,
+231,4025e27b5714736657f0ac9548170e0ad285c53a,C,,test,高,新增空路由列表时CLI退出码及提示断言,,,
+232,d4b540eb7d1f1b18ed516a0dd4e7d1ac5e537f38,C,,ci,中,tox类型检查任务去掉mypy自动安装类型桩的参数,,,
+233,e2d4aa12070e5a039a43f39272db3928951794e4,C,,docs,高,API文档补充成员判断及迭代语义,,,
+234,d62e277dfec0f374d72b01ca5d73985ac342d3f2,C,B,docs,高,新增URL处理器用法及国际化示例章节,docs,高,新增 URL 处理器模式指南及目录项。
+235,b80eaf2c9978c776c9efbb267ccbfdee875d0966,C,,docs,高,修正请求上下文说明的语法,,,
+236,b146a13f633b0e2e26e3b8383b3db0feb563bc83,C,B,refactor,高,将应用和蓝图公共方法抽到Scaffold基类,refactor,高,抽取 Scaffold 基类供应用和蓝图共享路由等接口。
+237,830c77cb44d513a7c8044734a460d2b381df2f5a,C,,docs,高,说明from_object不会实例化类并给出属性使用示例,,,
+238,8c054f04b87dc7d713495d91fdb4d52bdef0e643,C,,refactor,中,将处理器按异常类缓存以减少重复查找,,,
+239,16e4d5a6553ff9c89a61c44ddec7da21126b631a,C,,docs,中,更正手册与注释拼写并顺带调整空格,,,
+240,96f7beba46c52cfa4d9231d066271564f995e3c0,C,,docs,高,变更日志记录导入回退及模板过滤器接口,,,
+241,fd1a355899691215bda059f410256e6fff470955,C,,chore,中,新建测试依赖清单并让Makefile安装pytest,,,
+242,a497b10d4fe345c524ad7df24a2c44b066a10abe,C,,ci,高,tox矩阵跳过Python3与最低依赖版本组合,,,
+243,d75d83defdbcc2e498f816b5cd20dcc24a1b7138,C,,test,高,参数化验证带时区日期编码为GMT并引入pytz,,,
+244,7155f11a723695352323d484610b9a1c6798eb69,C,B,feat,高,新增TRAP_HTTP_EXCEPTIONS等配置控制异常传播,feat,高,增加捕获 HTTP 异常的配置与处理方法，允许调试时向上传播。
+245,f6d25bbc4f95112e9f5f85096d12a61ed43b38b8,C,,chore,高,提高Click依赖至2.0并同步回调参数,,,
+246,afc907fd0d4a4e96398829d75ded9711a3046070,C,,refactor,中,替换WSGIApplication类型的导入来源,,,
+247,f3d661de6676125bc765e286c5dd89e3e10ad82d,C,,docs,高,仅在注释示例中改用super调用转换器方法,,,
+248,6d32d342336f528934829ed7a034a29af66c2822,C,,chore,高,开发依赖tox更新至3.24.3,,,
+249,6dfe9332606a497a1931f9cad4a150f2866e3cda,C,,refactor,高,移除StringIO导入的同名别名,,,
+250,36e4a824f340fdee7ed50937ba8e7f6bc7d17f81,C,,refactor,中,将证书参数类的泛型联合类型简化为Any,,,
+251,2c1b30d0503cfb064f1cb252e6614a06915a362a,C,,chore,高,发布3.1.2并同步锁文件和日期,,,
+252,3d36d6efb9371be92f6f22c844ed6a17c87f4a88,C,B,test,高,测试清理阶段弹出残留请求上下文后断言无泄漏,test,高,测试泄漏检查先清空上下文栈再断言，隔离后续用例。
+253,a0ac95cc53cf8fd559e83983c81a260746a32894,C,,chore,高,发布清单加入CONTRIBUTING.rst,,,
+254,b786eac5574e478d51314333fb6309456bff7b76,C,,test,高,模拟缺少archive和get_filename的加载器用于配置测试,,,
+255,51a89bf35ec6231d55f5caa8e12484e801f593fe,C,,fix,高,补齐json缺失时的默认值并延后Response导入解决循环依赖,,,
+256,c0a9f5d0c4f09dbe8b744609552cbbfa9f14fbc0,C,B,docs,高,API增加Module章节并扩写类文档示例,docs,高,增加 Module API 条目并扩写类文档。
+257,e2b3f07d7c94793414693a310d54c667e0a8da7d,C,,ci,高,Travis通知启用skip_join以减少入群消息,,,
+258,a45fce84960e3b97fe3ecc2f11de1ba613b8c5c4,C,,docs,高,修订preprocess_request文档中回调参数及语法说明,,,
+259,6a64969009bf1898bd302e6a9633f71942523f7f,C,,refactor,高,分发方法显式传递AppContext并用包装函数兼容旧签名,,,
+260,67c4c7bac2fcd582ebb3474284a7c8a1e737c878,C,B,test,中,pytest过滤Python3.12引发的onerror弃用警告,test,中,为 pytest 增设 Python 3.12 弃用警告过滤项。
+261,ad42d88fb2cda12a21c4fb6f002f425f233d1fe3,C,,refactor,高,删除CLI中的冗余pass语句,,,
+262,718ef4d699d1de79117f92ff16feed98c3a1aa11,C,B,docs,高,在弃用兼容代码注释中加XXX提醒,docs,高,只在弃用代码注释中加 XXX 提醒。
+263,c7a53888a1a514619b0611fd8b7928592f4ed612,C,B,feat,高,新增表单大小及分段数配置和请求级限制设置器,feat,高,新增按请求设置内容长度、表单内存和分段数上限的接口。
+264,de25e98f917ae441d186e8a722a0f40a6c7458f2,C,,docs,高,明确get_json遇到非JSON类型时的返回值,,,
+265,a3415fc6dcf3f355a2b815686d6de12fa7383335,C,,docs,高,快速入门中的Jinja链接改用HTTPS,,,
+266,51c35295af94f8f401a4942aab674f161222a984,C,,docs,高,错误处理示例统一使用InvalidUsage类名,,,
+267,941bc9ff6019117c9aa341f809bef7e0e54d0ebf,C,,docs,高,贡献指南链接指向实际测试章节锚点,,,
+268,8ceff653c58b7fb038b31ae96cc96fcad3999020,C,B,docs,高,在文档首页侧栏配置中补充carbon_ads模板,docs,中,在文档首页侧栏配置中补充广告模板。
+269,065afe53a6f72e42428c4373ed10d082868f25d6,C,,docs,高,快速入门路由示例用具体返回值替换pass,,,
+270,c03a82713a8fe4d256a2d2cf1b1f3ab36d5a5916,C,,test,高,蓝图测试复用app和client夹具,,,
+271,05161d35844ba7cc1f46c08a51de632b5f3c5269,C,B,docs,高,重写数据库连接教程并同步示例中的应用上下文用法,docs,高,重写教程及配套示例，演示用 g 管理数据库连接。
+272,bca1acf1f38b0bb6d461fbbc486d6c95eafe0b30,C,,docs,高,改写前言和大型应用组织建议,,,
+273,d8fcd4260e9194a03267ddb913a8b5d7cf0948d2,C,,chore,高,仅规范辅助模块和测试文件空白,,,
+274,5a7a4ab4c5eed63a23762e09b7e6a739375ad0f0,C,,refactor,高,加锁缓存属性改为继承Werkzeug已有实现,,,
+275,3ac4ec670c881668aaedb2c3937bae5e10984988,C,,docs,高,调整PDF手册的LaTeX入口和字体样式,,,
+276,0676bb8ab54a575616cd65d3c2ef1cc31fb82a84,C,,feat,高,在应用上下文入栈和出栈时发送新增信号,,,
+277,4dd52ca9c768c9b6d04180f0547d6f4b6e34f211,C,B,ci,高,发布工作流按构件ID下载并统一使用dist目录,ci,高,发布工作流用产物 ID 串联上传下载并统一目录。
+278,3596b1ab61cea85edb8970e83ff61daa073facf8,C,,docs,高,仅在变更记录补充IPv6端口解析修复说明,,,
+279,033b0931aaf32f1f34045270d89fc64b29835329,C,,ci,高,tox测试矩阵增加py34,,,
+280,b147d42a275272e1e0c968b0f6c619030d95871a,C,,chore,中,新增0.12.4发布日期及重新打包说明,,,
+281,6a4e7e948d7e5bd5b2b76c1b7f1a0392644bee1e,C,,refactor,中,用异常泛型关联errorhandler装饰器与处理函数类型,,,
+282,c23a63a185104b4dc39fe53d82254059c5ff4727,C,,fix,高,区分参数不匹配与工厂内部TypeError并验证后者继续抛出,,,
+283,8fa5e32d9a1fdf042632bd8fcd0b44dd8031b639,C,,test,高,重命名示例测试文件和测试类并同步套件引用,,,
+284,37fb0516f47fcc01cba74a552f89b844805bbdaa,C,,docs,高,修订SQLite连接指南语法和标点,,,
+285,cf3089a8f82d50430da4cbe690c1ef11d30241ec,C,,fix,高,将工厂名集合改为元组以稳定应用发现顺序,,,
+286,410e5ab7ed0ef326fa8b5164a633863f137ffff5,C,,feat,中,为Quart扩展响应类型声明以接纳异步迭代对象,,,
+287,d5cd4f8d59a4a8e5860c8813b3f5d3f3631e9183,C,,chore,高,打包清单加入测试包及其模板和静态资源,,,
+288,7c16054d81ce9af44a4875650b506c9ec2403588,C,,feat,中,生产日志新增代理以按请求选择wsgi.errors或标准错误,,,
+289,99b34f7148b77d4b1311593590629c2bc8e8e772,C,B,chore,高,迁移flake8配置并调整检查规则,chore,高,迁移 flake8 配置并更新检查及忽略规则。
+290,325b96099a7221d54b57429d505aaae4d9f67400,C,B,docs,高,模块注册示例补充管理路径前缀和解释,docs,高,包组织示例添加管理模块 URL 前缀并解释默认路径。
+291,d9ebac10bbc04fe48b76d1b5c7b27407ac8ebf38,C,,ci,高,Travis取消Python3.3配合release依赖的排除项,,,
+292,07caa442241b36e14cf91b0fa0201ad764dfbd47,C,,docs,高,多篇手册示例改用格式化字符串,,,
+293,bd26928fdb2476fca62f0e621e8f2870250ac2bc,C,,docs,中,多篇指南统一推荐run后接调试选项并复用CLI选项定义,,,
+294,a2eb5efcd8be834ca7e30e6392fa3a2067ad3a55,C,,docs,高,修订扩展兼容脚本的注释拼写,,,
+295,43483683b2bc8da85f00ccccdfb8d9d5c77a6bb3,C,,chore,高,配置预提交导入排序工具并批量拆分导入,,,
+296,6a37c1716dcd0431878dad230f9111c268d2ad98,C,,docs,高,更正配置文档中的被动语态,,,
+297,56177bcbd16f9e73252d7af7c78d25dc60ed946d,C,,docs,高,测试客户端文档补充启用异常传播的示例,,,
+298,fd8e6b26f9ff59bc8bccd6bd251bee5838551ba8,C,,refactor,高,移除ExceptionHandlerDict并按状态码和异常类嵌套存储处理器,,,
+299,b78a803f7d8ff3156b4c5b73df39d067b8a2a3e5,C,,docs,高,新增贡献者行为准则并列举社区规范,,,
+300,661bbcdb90ee82baded66ae0733cb87ea5f464ef,C,,chore,高,将1.1.3开发版转为正式版本并填入发布日期,,,

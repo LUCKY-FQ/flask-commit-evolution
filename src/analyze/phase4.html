@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flask · 分类方法与趋势复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:32px 4%;color:#172f39;background:#f7f8f6;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+small,summary{color:#4b656d}h1{font-size:clamp(24px,4vw,36px);margin:.2em 0}h2{font-size:19px;margin:28px 0 8px}
+header{border-top:4px solid #087669;padding-top:15px}label{display:inline-block;margin:5px 14px 5px 0}
+select,button{font:inherit;color:inherit;border:1px solid #bacaca;background:white;padding:5px 9px;border-radius:5px;cursor:pointer}
+section{overflow:auto;max-height:470px;border:1px solid #d8e1de;border-radius:7px;background:white}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #e2e8e8;white-space:nowrap}
+th{position:sticky;top:0;background:#eaf0ee;z-index:1}tr:hover,tr.active{background:#f1f6ee}
+td.bar{min-width:132px;width:21%;background:linear-gradient(90deg,var(--ink) var(--w),transparent 0) no-repeat left bottom / 100% 4px}
+td.title{white-space:normal;min-width:220px;overflow-wrap:anywhere}
+a,button{color:#09665e}button{padding:1px 7px}b{color:#075e58}p{margin:.45em 0 1em}
+</style>
+<header><small>PALLETS / FLASK　·　49943b5　/　B 模块　·　第四阶段</small>
+<h1>换一种分类方法，趋势还成立吗？</h1>
+<p>同一批提交，比较 M2 基线、M5 意图与 M7 主类。默认查看非合并提交中的修复占比。<br>
+<small>时间按作者 UTC 日期分组，最后一条记录在 2026 年 10 月。横条共用 0 至 100% 刻度，差值单位为百分点。</small></p></header>
+<label>样本 <select id="group"><option value="regular">非合并提交</option><option value="all">含合并提交</option><option value="no_review">排除 M7 待复核</option><option value="common_known">三种方法均非 other</option><option value="no_bot">排除机器人</option><option value="full_years">仅 2011 至 2025 年</option></select></label>
+<label>类型 <select id="kind"></select></label>
+<label>时间 <select id="freq"><option value="era">三段历史</option><option value="year">年</option><option value="quarter">季度</option><option value="month">月</option></select></label>
+<p id="summary"></p>
+<section id="scroll"><table><thead><tr><th>活跃期</th><th>提交数</th><th>M2</th><th>M5</th><th>M7</th><th>M7 − M2</th></tr></thead><tbody id="chart"></tbody></table></section>
+<div id="detail"><h2 id="heading"></h2><p><small>选择上表的时间，查看该期至少一种方法判为所选类型、且三者有分歧的提交。点击 SHA 可联网查看原始改动。</small></p>
+<section><table><thead><tr><th>SHA</th><th>提交标题</th><th>M2</th><th>M5</th><th>M7</th><th>附加复核依据</th></tr></thead><tbody id="list"></tbody></table></section></div>
+<p><small>除“含合并提交”外，各组都先排除合并。明细仅在“非合并提交”下展示。未决项计入分母，合并统一为 other。短期小样本波动大，分类分歧不能直接当作错误。</small></p>
+<h2>趋势复核 · 时间边界和季度波动</h2>
+<p>早期终年和后期起年各移动一年，组合 6 种样本与 3 种方法。下表汇总所选类型在 162 组比较中的方向。季度重采样区间固定采用非合并口径和原始分段，不随时间粒度切换。</p>
+<p id="bounds"></p>
+<section><table><thead><tr><th>分类方法</th><th>后期减早期（百分点）</th><th>季度重采样 95% 区间</th></tr></thead><tbody id="interval"></tbody></table></section>
+<h2>源码复核 · 条件改写</h2>
+<p>下表独立展示全时段可求解的条件，不随上方筛选变化。反例表示在判断处能区分两种写法的输入，进入函数时未必能传到这里。前置赋值和外层分支变化尤其值得核对。</p>
+<section><table><thead><tr><th>提交与函数</th><th>旧条件 → 新条件</th><th>局部结果</th><th>上下文提示</th></tr></thead><tbody id="guards"></tbody></table></section>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id), types=el('kind'), chart=el('chart');
+const labels=['新增功能','修复','文档','测试','重构','维护','持续集成','其他'];
+data.types.forEach((t,i)=>types.add(new Option(labels[i]+' · '+t,t)));
+types.value='fix';
+function cell(row,value,cls=''){
+  const td=row.insertCell(); td.className=cls; td.textContent=value; return td;
+}
+function matches(month,f,p){
+  if(f==='month')return month===p;
+  const y=+month.slice(0,4);
+  if(f==='era')return y>=+p.slice(0,4)&&y<=+p.slice(-4);
+  if(f==='year')return y===+p;
+  return y+'Q'+Math.ceil(+month.slice(-2)/3)===p;
+}
+function show(row,p,f,k){
+  chart.querySelector('.active')?.classList.remove('active');row.classList.add('active');
+  const list=el('list');list.replaceChildren();
+  for(const [month,h,title,a,b,c,checks] of data.cases){
+    if(!matches(month,f,p)||![a,b,c].includes(k)||a===b&&b===c)continue;
+    const r=list.insertRow(),link=document.createElement('a');
+    link.href='https://github.com/pallets/flask/commit/'+h;link.target='_blank';link.rel='noopener';link.textContent=h.slice(0,8);
+    cell(r,'').append(link);cell(r,title,'title');[a,b,c,checks||'—'].forEach(v=>cell(r,v));
+  }
+  el('heading').textContent=p+' · '+list.rows.length+' 条涉及 '+k+' 的分类分歧';
+}
+const pp=x=>(x>0?'+':'')+(x*100).toFixed(2);
+function draw(){
+  const g=el('group').value,f=el('freq').value,k=types.value;
+  const directions=data.bounds[k];
+  el('bounds').textContent=k+'　上升 '+directions[0]+' 组　下降 '+directions[1]+' 组　持平 '+directions[2]+' 组';
+  el('interval').replaceChildren();
+  for(const r of data.intervals.filter(r=>r.kind===k)){
+    const tr=el('interval').insertRow();
+    cell(tr,r.model);cell(tr,pp(r.delta));cell(tr,pp(r.low)+' 至 '+pp(r.high));
+  }
+  const groups=new Map();
+  for(const r of data.shares)if(r.cohort===g&&r.freq===f){
+    if(!groups.has(r.period))groups.set(r.period,{n:r.n});
+    groups.get(r.period)[r.model]=r[k];
+  }
+  const entries=[...groups];chart.replaceChildren();el('scroll').scrollTop=0;
+  el('detail').hidden=g!=='regular';
+  const a=entries[0],b=entries.at(-1),models=['M2','M5','M7'];
+  el('summary').textContent=b[0]+' 相对 '+a[0]+' 的变化（百分点）　'+models.map(m=>m+'  '+pp(b[1][m]-a[1][m])).join('　');
+  for(const [p,values] of entries){
+    const row=chart.insertRow();
+    if(g==='regular'){
+      const button=document.createElement('button');button.textContent=p;
+      button.onclick=()=>show(row,p,f,k);cell(row,'').append(button);
+    }else cell(row,p);
+    cell(row,values.n);
+    models.forEach((m,i)=>{
+      const td=cell(row,(100*values[m]).toFixed(2)+'%','bar');
+      td.style.setProperty('--w',values[m]*100+'%');
+      td.style.setProperty('--ink',['#8a9daa','#b17538','#087669'][i]);
+    });
+    cell(row,pp(values.M7-values.M2));
+  }
+  if(g==='regular')show(chart.rows[0],a[0],f,k);
+}
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+for(const g of data.guards){
+  const row=el('guards').insertRow(),link=document.createElement('a');
+  link.href='https://github.com/pallets/flask/commit/'+g.commit_hash;link.target='_blank';link.rel='noopener';
+  link.textContent=g.commit_hash.slice(0,8)+' · '+g.function;
+  cell(row,'','title').append(link);
+  cell(row,g.before+' → '+g.after,'title');
+  cell(row,g.status==='equivalent'?'模型内等价':g.witness+' · '+g.before_truth+' → '+g.after_truth,'title');
+  const note=[g.context_changed?'外层结构变化':'',g.writes_changed?'前置赋值变化':''].filter(Boolean);
+  if(g.path_status==='same')note.push('入口分区结果一致');
+  if(g.path_status==='different')note.push('入口分区有差异 '+g.path_example);
+  if(g.path_status==='bypass')note.push('两侧均未到达');
+  if(g.path_status==='unknown')note.push('路径未决');
+  cell(row,note.join('、')||'—','title');
+}
+</script>
+</html>
