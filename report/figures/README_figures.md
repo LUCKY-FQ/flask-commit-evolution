@@ -6,10 +6,12 @@
 python src/collect/run_collect.py --sample-dir data/processed/sample_check
 python -m src.analyze.trends --tables-dir data/processed/metrics
 python -m src.analyze.run_contributors_releases
-python -m src.viz.make_all --metrics-dir data/processed/metrics
+python -m src.viz.make_all
 ```
 
-指标准备好后，只需执行最后一条命令即可重绘 6 张图的 300 dpi PNG、SVG 版本和 3 张 CSV 汇总表。样本预览可单独运行 `python -m src.viz.make_all --data-dir data/sample --figures-dir data/processed/preview/figures --tables-dir data/processed/preview/tables`。字体可通过 `--font` 指定。
+指标准备好后，只需执行最后一条命令即可从 `data/processed/metrics/` 重绘 6 张图的 300 dpi PNG、SVG 版本和 3 张 CSV 汇总表，写入 `report/figures/` 和 `report/tables/`。用 `--metrics-dir` 可指定另一批指标。
+
+运行 `python -m src.viz.make_all --data-dir data/sample` 可将样本图表写入 `data/processed/preview/`。两个模式均可用 `--figures-dir`、`--tables-dir` 指定输出目录，并通过 `--font` 指定字体。
 
 | 编号 | 图文件 | 内容 |
 | --- | --- | --- |
