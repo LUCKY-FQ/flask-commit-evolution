@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import ast
+import io
+import re
+import tokenize
 import warnings
 from dataclasses import dataclass
 from hashlib import blake2b
@@ -32,6 +35,7 @@ class Snapshot:
     bases: tuple[tuple[str, str], ...] = ()
     structure: bytes = b""
     error: str = ""
+    legacy_lines: tuple[int, ...] = ()
 
 
 def digest(text: str) -> bytes:
@@ -51,12 +55,40 @@ def fragments(body: list[ast.stmt]) -> frozenset[int]:
     return frozenset(hash(tuple(tokens[i:i + 4])) for i in range(len(tokens) - 3))
 
 
+def parse_history(source: bytes):
+    """仅修复解析器指向的单行旧语法。保留位置，无法确认的形式继续报错。"""
+    repaired = []
+    lines = None
+    while True:
+        try:
+            return ast.parse(source if lines is None else "".join(lines)), tuple(repaired)
+        except SyntaxError as exc:
+            if not exc.lineno or not exc.text or exc.lineno in repaired or len(repaired) >= 32:
+                raise
+            if lines is None:
+                encoding, _ = tokenize.detect_encoding(io.BytesIO(source).readline)
+                lines = source.decode(encoding).splitlines(keepends=True)
+            i = exc.lineno - 1
+            line = lines[i].strip()
+            if match := re.fullmatch(r"except ([\w.]+),\s*([a-z_]\w*):", line):
+                replacement = f"except {match[1]} as {match[2]}:"
+            elif re.fullmatch(r"raise [\w.\[\]]+(?:,\s*[\w.\[\]]+){1,2}", line):
+                # 保留旧式 raise 的各操作数，不假定它和现代异常构造等价。
+                replacement = f"raise __legacy_raise__({line[6:]})"
+            elif line.startswith("print ") and not line.startswith("print >>") and not line.endswith("\\"):
+                replacement = f"__legacy_print__({line[6:]})"
+            else:
+                raise
+            lines[i] = lines[i].replace(line, replacement, 1)
+            repaired.append(exc.lineno)
+
+
 def parse_source(source: bytes) -> Snapshot:
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", SyntaxWarning)
             warnings.simplefilter("ignore", DeprecationWarning)
-            tree = ast.parse(source)
+            tree, legacy = parse_history(source)
     except (SyntaxError, ValueError, UnicodeError, RecursionError) as exc:
         return Snapshot(error=f"{type(exc).__name__}: {exc}")
 
@@ -87,4 +119,4 @@ def parse_source(source: bytes) -> Snapshot:
                 ))
 
     collect(tree)
-    return Snapshot(tuple(functions), tuple(bases), digest(ast.dump(tree)))
+    return Snapshot(tuple(functions), tuple(bases), digest(ast.dump(tree)), legacy_lines=legacy)
