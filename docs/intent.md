@@ -44,6 +44,10 @@
 
 探索性检查中，首读高置信度的 257 条由 200 条命中增至 224 条。去掉 125 条参考标签为 docs 的记录，余下 175 条由 96 条命中增至 122 条。上述数据来自单个项目的去重样本。若继续据此调规则，应更换留出集，并优先独立检查多意图、重构与新增功能混合的提交。
 
+## 人工复核结果
+
+首版开发样本中 50 条均已人工标注并填写理由。M2 命中 40 条，M4 命中 41 条，M5 命中 43 条。人工与此前 AI 对同一批提交的首份判断有两处分歧，评分保留原人工判断。参见[研究报告](../report/commit_evolution.md#人工复核与独立评价)。下文将这批结果与独立 AI 盲评分别输出。
+
 ## 复现方法
 
 从项目根目录执行。先按[全量采集与 AST 实验说明](ast_analysis.md#复现)生成 `check-full`、`evolution-full` 和对应的旧抽样清单。以下命令将新结果放在另一目录，避免覆盖冻结文件。
@@ -51,10 +55,12 @@
 ```powershell
 $run = 'data/processed/intent-check'
 python -m src.analyze.run_intent --data-dir data/processed/check-full --ast-dir data/processed/evolution-full --output-dir $run
-python -m scripts.verify_intent --run-dir $run
+python -m scripts.verify_intent --run-dir $run --tables-dir "$run/tables"
 ```
 
-[核验脚本](../scripts/verify_intent.py)重新计算抽样顺序和复读分配，按 SHA 对齐已保存的判断，输出 `ai300/` 下的整体得分、逐类指标、混淆矩阵、逐行对照和配对统计。分数表中的 wins 和 losses 相对 M2，`paired.json` 专门比较 M4 与 M5。复现使用固定标签，重新调用 AI 可能产生不同判断。
+[核验脚本](../scripts/verify_intent.py)重新计算抽样顺序和复读分配，按 SHA 对齐已保存的判断，在 `human50/` 和 `ai300/` 下分别输出整体得分、逐类指标、混淆矩阵、逐行对照和配对统计。分数表中的 wins 和 losses 相对 M2，`paired.json` 专门比较 M4 与 M5。复现使用固定标签，重新调用 AI 可能产生不同判断。
+
+`report/tables/table_human_review50.csv` 的 `review_type`、`notes` 为人工原始记录，`ai`、`ai_notes` 为同一提交的 AI 判断。独立留出集使用 `table_intent_ai300.csv`。这两份标注是实验输入。指定 `--tables-dir` 时，脚本还会生成模型对照、逐类指标、人机一致性和人工样本中首版或 M5 的误判表。省略该参数时默认只跑 AI 留出集。
 
 如另行开展本人复核，可使用 `data/processed/evolution-full/review50.html` 独立填写并导出。以下命令将此批结果放在 `human50/`，不会合并到 300 条盲评中。若本人此前已看到对应预测或参考答案，报告中应注明为知情复核。
 
