@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flask 提交复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1460px;padding:24px;background:#f6f8fb;color:#192e42;font:15px/1.6 system-ui,sans-serif}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid #ccd6df}
+strong{font-size:21px;margin-right:auto}main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;margin-top:24px}
+button,textarea{font:inherit;color:inherit;background:white;border:1px solid #bac8d6;border-radius:6px;padding:7px 12px}
+button{cursor:pointer}button:hover{border-color:#167165}button[aria-pressed=true],#download{background:#126b60;color:white}
+#choices{display:grid;gap:7px;grid-template-columns:1fr 1fr}#choices button{text-align:left;font-size:14px;padding:9px}
+textarea{width:100%;resize:vertical}h1{font-size:19px;line-height:1.4;overflow-wrap:anywhere}a{color:#155c84}small,p{color:#4e6479}
+pre{background:white;border:1px solid #d6dee7;overflow:auto;height:65vh;margin:0;border-radius:8px;font:13px/1.7 Consolas,monospace}
+pre span{display:block;padding:0 12px;min-width:max-content}.add{background:#dcf8e8;color:#115636}.del{background:#ffe9e6;color:#902d1c}
+.file{background:#253f59;color:#fff;padding:6px 12px}.hunk{background:#e5f0fe;color:#155c84}progress{accent-color:#126b60}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{grid-row:1}#choices{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><strong>Flask　提交复核</strong><span id="batch"></span><progress id="progress"></progress><span id="count"></span><button id="download">导出 CSV</button></header>
+<main>
+<section><nav><button id="prev">← 上一条</button><span id="pos"></span><button id="next">下一条 →</button>
+<a id="link" target="_blank" rel="noopener">查看提交</a></nav><h1 id="subject"></h1><pre id="diff"></pre></section>
+<aside><b>这次提交的主要目的是什么？</b><p>先阅读标题和变更，再选择一类。按数字键选择，方向键翻页。</p>
+<div id="choices"></div>
+<p><label>判断依据（可选）<textarea id="notes" rows="3"></textarea></label></p>
+<button id="pending">下一个未标记</button><p id="save"></p>
+<small>只改测试或文档时按文件用途标注。源码与测试同时改动时以源码意图为主。证据不足可选 other。标完后导出 CSV，交给评价脚本。</small></aside>
+</main>
+<script>
+const {rows,types,batch}=__REVIEW_DATA__
+const $=id=>document.getElementById(id)
+const names=['功能','修复','文档','测试','重构','维护','集成','其他']
+const key='flask-review-v1-'+batch
+let index=0, saved={}
+try { saved=JSON.parse(localStorage.getItem(key)||'{}') } catch {}
+const answer=()=>saved[rows[index][0]]||{}
+function refresh(){
+  const done=rows.filter(([h])=>types.includes(saved[h]?.label)).length
+  $('progress').max=rows.length; $('progress').value=done
+  $('count').textContent=done+' / '+rows.length
+  ;[...$('choices').children].forEach((b,i)=>b.setAttribute('aria-pressed',answer().label===types[i]))
+}
+function update(fields){
+  saved[rows[index][0]]={...answer(),...fields}
+  try { localStorage.setItem(key,JSON.stringify(saved)); $('save').textContent='进度已保存在当前浏览器。' }
+  catch { $('save').textContent='浏览器不允许保存，关闭前请先导出。' }
+  refresh()
+}
+types.forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i+1)+'　'+names[i]+' '+t
+  b.onclick=()=>update({label:t})
+  $('choices').append(b)
+})
+function show(i){
+  index=(i+rows.length)%rows.length
+  const [hash,title,diff]=rows[index]
+  $('pos').textContent=(index+1)+' / '+rows.length
+  $('link').textContent='GitHub ↗ '+hash.slice(0,9)
+  $('link').href='https://github.com/pallets/flask/commit/'+hash
+  $('subject').textContent=title; $('notes').value=answer().notes||''
+  $('diff').replaceChildren()
+  const fragment=document.createDocumentFragment()
+  for(const line of diff.split('\n')){
+    const s=document.createElement('span')
+    s.textContent=line||' '
+    s.className=line.startsWith('diff --git')?'file':line.startsWith('@@')?'hunk':line[0]==='+'?'add':line[0]==='-'?'del':''
+    fragment.append(s)
+  }
+  $('diff').append(fragment); $('diff').scrollTo(0,0); refresh()
+}
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('notes').oninput=e=>update({notes:e.target.value})
+$('pending').onclick=()=>{
+  for(let j=1;j<=rows.length;j++){
+    const k=(index+j)%rows.length
+    if(!saved[rows[k][0]]?.label)return show(k)
+  }
+  $('save').textContent='本批已完成，可以导出。'
+}
+document.onkeydown=e=>{
+  if(e.target===$('notes')||e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.key==='ArrowLeft')show(index-1)
+  if(e.key==='ArrowRight')show(index+1)
+  if(/^[1-8]$/.test(e.key))update({label:types[Number(e.key)-1]})
+}
+$('download').onclick=()=>{
+  const csv=['commit_hash,review_type,notes',...rows.map(([h])=>{
+    const {label='',notes=''}=saved[h]||{}
+    return h+','+label+',"'+notes.replaceAll('"','""')+'"'
+  })].join('\r\n')
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+  a.download=batch+'-labels.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('batch').textContent=batch==='review50'?'开发样本':'留出样本'
+show(Math.max(0,rows.findIndex(([h])=>!saved[h]?.label)))
+</script>
+</html>
