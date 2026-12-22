@@ -58,12 +58,12 @@ shares = pd.read_csv(metrics + "type_share.csv", parse_dates=["month"], index_co
 shares = shares.reindex(monthly.index)
 ```
 
-## 样本联调与待复核案例
+## 样本联调与人工复核
 
 本次样本共 300 条，合并 95 条，覆盖 200 个月、67 个季度。125 个月有样本，其他月份仅表示未抽到提交。
 使用完整本地 Git 历史时，127 条 other 中有 32 条为非合并提交。不能把 other 的比例直接解释为分类器漏判率。
 
-用 Python 的 `random.Random(42).sample(non_merges, 50)` 从样本原顺序的非合并记录中无放回抽取 50 条。以下是根据标题、路径和差异初筛出的误判候选，供人工复核。样本用于调整规则，不能当作独立测试集报告准确率。
+用 Python 的 `random.Random(42).sample(non_merges, 50)` 从样本原顺序的非合并记录中无放回抽取 50 条。首版分类与人工复核一致 40 条，样本内准确率 80%。开发中参考过这批记录，不能据此估计独立测试集表现。下表列出三条首版误判。
 
 | 提交 | 规则输出 | 复核线索 |
 |---|---|---|
@@ -71,4 +71,4 @@ shares = shares.reindex(monthly.index)
 | [ee8417d](https://github.com/pallets/flask/commit/ee8417dac8364f02524edffddff92329f15b95af) | other | 多个文件只更新版权年份，标题只写年份，可考虑 chore |
 | [84ad89f](https://github.com/pallets/flask/commit/84ad89ffa4390d3327b4d35983dbb4e84293b8e2) | other | 标题只描述日志默认行为，差异还增加了日志策略配置项，可考虑 feat |
 
-正式人工复核时先独立查看提交及差异并标注，再比较规则输出。保留有争议的例子和判定理由。
+查看[50 条原始判断与理由](../report/tables/table_human_review50.csv)及[五种方法的对照与误差分析](../report/commit_evolution.md#人工复核与独立评价)。

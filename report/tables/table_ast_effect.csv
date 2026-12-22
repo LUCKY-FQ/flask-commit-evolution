@@ -1,0 +1,4 @@
+population,commits,py_churn,edits,moves,commits_with_moves,relocated_defs,blob_disambiguated,spearman
+all,2026,154710,7028,1581,41,823,10,0.734615
+native,1533,125506,5394,1406,26,791,4,0.720762
+without_top5,2021,104676,7028,581,37,87,6,0.743886

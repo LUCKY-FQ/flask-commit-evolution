@@ -1,0 +1,12 @@
+commit_hash,actual,baseline,ast,intent,intent_rule
+055cdc2625c0cdf8cea87524f5c6bcf07f7e5005,refactor,other,other,other,weak_evidence
+c24f8c8199f8ceda7a7cfb5e91773eba595f5b67,fix,other,other,refactor,deprecation+extraction_or_removal
+c18f032a822fa6db560c440d7faa7c615826aa30,ci,chore,chore,ci,automation
+92dbe3153a9e0c007ecd1987ccd5f3d796c901af,docs,other,docs,docs,guide
+eca5fd1dfdc614c2df876cc32018a7d71f84ea82,fix,other,other,other,weak_evidence
+b85425ac1bc04bd6fc5c90192f9454395f95bd3a,fix,docs,docs,docs,documentation_only
+ee8417dac8364f02524edffddff92329f15b95af,chore,other,other,docs,documentation_only
+1b7fad37167095f4c1981ed7987254ff5c6de6c0,chore,chore,chore,fix,title+changed_condition+local_edit
+d3d8a4694a9c1601e213d6b5f27fab34615609b7,refactor,other,other,refactor,title+deprecation
+84ad89ffa4390d3327b4d35983dbb4d84293b8e2,feat,other,other,other,conflict
+2952e6a323e085d1547461b89184e2239090fe1a,ci,chore,chore,ci,automation

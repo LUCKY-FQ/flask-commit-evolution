@@ -77,7 +77,7 @@ def classify(subject: str, kinds: set[str], is_merge: bool) -> str:
     return "other"
 
 
-def classify_commits(data_dir: Path, repo_dir: Path) -> pd.DataFrame:
+def load_inputs(data_dir: Path, repo_dir: Path):
     commits = common.load_commits(data_dir)
     common.require_columns(commits, COMMIT_FIELDS, "commits.csv")
     if commits.empty or commits.duplicated(["repo", "commit_hash"]).any():
@@ -85,19 +85,26 @@ def classify_commits(data_dir: Path, repo_dir: Path) -> pd.DataFrame:
     changes = pd.read_csv(data_dir / "file_changes.csv", keep_default_na=False,
                           dtype={"is_test_file": bool, "is_doc_file": bool})
     common.require_columns(changes, FILE_CHANGE_FIELDS, "file_changes.csv")
+    return commits, changes, read_subjects(repo_dir)
+
+
+def assign_baseline(commits, changes, subjects) -> pd.DataFrame:
     kinds = defaultdict(set)
     for change in changes.itertuples(index=False):
         kinds[change.repo, change.commit_hash].add(file_kind(change))
 
-    subjects = read_subjects(repo_dir)
     missing = (~commits["is_merge"] & ~commits["commit_hash"].isin(subjects)).sum()
     if missing:
-        print(f"[B] {missing} 条非合并提交缺少标题，仅按路径分类。请检查 {repo_dir}。", file=sys.stderr)
+        print(f"[B] {missing} 条非合并提交缺少标题，仅按路径分类。请检查本地 Flask 仓库。", file=sys.stderr)
     commits["commit_type"] = [
         classify(subjects.get(c.commit_hash, ""), kinds[c.repo, c.commit_hash], c.is_merge)
         for c in commits.itertuples(index=False)
     ]
     return commits
+
+
+def classify_commits(data_dir: Path, repo_dir: Path) -> pd.DataFrame:
+    return assign_baseline(*load_inputs(data_dir, repo_dir))
 
 
 def add_arguments(parser: argparse.ArgumentParser) -> None:

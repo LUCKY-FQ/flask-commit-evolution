@@ -40,6 +40,11 @@ def aggregate(commits: pd.DataFrame, freq: str, start, end):
 
 def run(args: argparse.Namespace) -> None:
     commits = classify.classify_commits(args.data_dir, args.repo_dir)
+    write_trends(commits, args)
+
+
+def write_trends(commits: pd.DataFrame, args: argparse.Namespace) -> None:
+    """对传入分类结果复用同一时间窗口、分母和输出格式。"""
     start, end = common.load_window_config(args.config)
     start = pd.Timestamp(start) if start else commits["_date"].min()
     end = pd.Timestamp(end) if end else commits["_date"].max()

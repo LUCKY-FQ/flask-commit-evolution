@@ -1,0 +1,5 @@
+model,total,classified,other,coverage,vs_baseline
+title,3832,2314,1518,0.603862,1477
+baseline,3832,3092,740,0.806889,0
+files,3832,3154,678,0.823069,62
+ast,3832,3205,627,0.836378,159
