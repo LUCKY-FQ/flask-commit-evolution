@@ -8,17 +8,27 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from common import (
-    AUTHOR_FIELDS,
-    COMMIT_FIELDS,
-    FILE_CHANGE_FIELDS,
-    PROJECT_ROOT,
-    RELEASE_FIELDS,
-    read_csv,
-    resolve_path,
-    write_csv,
-)
+    from common import (
+        AUTHOR_FIELDS,
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        read_csv,
+        resolve_path,
+        write_csv,
+    )
+else:
+    from .common import (
+        AUTHOR_FIELDS,
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        read_csv,
+        resolve_path,
+        write_csv,
+    )
 
 DEFAULT_PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DEFAULT_SAMPLE_DIR = PROJECT_ROOT / "data" / "sample"

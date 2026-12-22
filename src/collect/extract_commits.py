@@ -10,20 +10,33 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from common import (
-    COMMIT_FIELDS,
-    FILE_CHANGE_FIELDS,
-    PROJECT_ROOT,
-    RELEASE_FIELDS,
-    in_window,
-    iso_datetime,
-    load_yaml,
-    parse_date,
-    resolve_path,
-    to_utc,
-    write_csv,
-)
+    from common import (
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        in_window,
+        iso_datetime,
+        load_yaml,
+        parse_date,
+        resolve_path,
+        to_utc,
+        write_csv,
+    )
+else:
+    from .common import (
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        in_window,
+        iso_datetime,
+        load_yaml,
+        parse_date,
+        resolve_path,
+        to_utc,
+        write_csv,
+    )
 from git import Repo
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "repos.yaml"

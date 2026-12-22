@@ -7,12 +7,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-if __package__ in (None, ""):
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from common import PROJECT_ROOT, load_yaml, resolve_path
 from git import Repo
 from git.exc import GitCommandError
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from common import PROJECT_ROOT, load_yaml, resolve_path
+else:
+    from .common import PROJECT_ROOT, load_yaml, resolve_path
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "repos.yaml"
 DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw"

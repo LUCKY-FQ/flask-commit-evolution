@@ -8,12 +8,17 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from clean import clean_all
-from clone_repos import clone_or_update
-from common import PROJECT_ROOT, load_yaml, resolve_path
-from extract_commits import extract_all
-from make_sample import make_sample
+    from clean import clean_all
+    from clone_repos import clone_or_update
+    from common import PROJECT_ROOT, load_yaml, resolve_path
+    from extract_commits import extract_all
+    from make_sample import make_sample
+else:
+    from .clean import clean_all
+    from .clone_repos import clone_or_update
+    from .common import PROJECT_ROOT, load_yaml, resolve_path
+    from .extract_commits import extract_all
+    from .make_sample import make_sample
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "repos.yaml"
 DEFAULT_RAW_DIR = PROJECT_ROOT / "data" / "raw"

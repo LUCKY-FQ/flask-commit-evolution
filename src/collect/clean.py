@@ -10,23 +10,39 @@ from pathlib import Path
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from common import (
-    AUTHOR_FIELDS,
-    COMMIT_FIELDS,
-    FILE_CHANGE_FIELDS,
-    PROJECT_ROOT,
-    RELEASE_FIELDS,
-    is_doc_file,
-    is_test_file,
-    iso_datetime,
-    load_yaml,
-    parse_date,
-    read_csv,
-    resolve_path,
-    to_utc,
-    write_csv,
-)
+    from common import (
+        AUTHOR_FIELDS,
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        is_doc_file,
+        is_test_file,
+        iso_datetime,
+        load_yaml,
+        parse_date,
+        read_csv,
+        resolve_path,
+        to_utc,
+        write_csv,
+    )
+else:
+    from .common import (
+        AUTHOR_FIELDS,
+        COMMIT_FIELDS,
+        FILE_CHANGE_FIELDS,
+        PROJECT_ROOT,
+        RELEASE_FIELDS,
+        is_doc_file,
+        is_test_file,
+        iso_datetime,
+        load_yaml,
+        parse_date,
+        read_csv,
+        resolve_path,
+        to_utc,
+        write_csv,
+    )
 from datetime import datetime
 
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "repos.yaml"
