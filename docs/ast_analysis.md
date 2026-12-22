@@ -2,6 +2,8 @@
 
 对应 [#13](https://github.com/LUCKY-FQ/flask-commit-evolution/issues/13) 和 [#14](https://github.com/LUCKY-FQ/flask-commit-evolution/issues/14)。[原分类流程](commit_trends.md)和 D 使用的 CSV 保持不变。扩展实验需要完整的本地 Flask Git 历史，不增加 Python 依赖。
 
+新增的[提交意图分类与独立盲评](intent.md)在以下四种方法基础上比较 M5，单独记录 AI 盲标与人工复核。
+
 ## 复现
 
 在项目根目录激活虚拟环境。数据采集使用 A 的脚本。已有完整的 `data/raw/flask` 时跳过克隆。
