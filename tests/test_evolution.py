@@ -53,6 +53,19 @@ def test_legacy_syntax_is_traced_and_bad_revision_is_not_a_deletion():
     assert not details and issues[-1][-1]
 
 
+def test_identical_functions_need_unique_blob_evidence():
+    body = b"def view(): return 'ok'\n"
+    a = parse_source(body)
+    b = parse_source(body + b"VERSION = 2\n")
+    assert a.functions[0].exact == b.functions[0].exact
+    files = [("a.py", "1", "", a, parse_source(b"")), ("b.py", "2", "", b, parse_source(b"")),
+             ("c.py", "", "2", parse_source(b""), b), ("d.py", "", "1", parse_source(b""), a)]
+    details = []
+    stats = compare_files("s", files, details, [])
+    assert stats["moved"] == stats["blob_disambiguated"] == 2
+    assert {(r[2], r[5]) for r in details} == {("a.py", "d.py"), ("b.py", "c.py")}
+
+
 def test_evaluation_aligns_hashes_rejects_incomplete_labels():
     predictions = pd.DataFrame({"commit_hash": ["a", "b"], "is_merge": False, "baseline": ["fix", "fix"]})
     predictions["title"] = predictions["files"] = predictions.baseline

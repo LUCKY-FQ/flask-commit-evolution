@@ -13,7 +13,7 @@ from .structure import Snapshot, parse_source
 EVENTS = ("added", "deleted", "modified", "docstring", "moved", "move_candidate",
           "rename_candidate", "ambiguous_old", "ambiguous_new")
 DETAIL = ["commit_hash", "kind", "old_path", "old_name", "old_line", "new_path",
-          "new_name", "new_line", "signature_changed", "similarity"]
+          "new_name", "new_line", "signature_changed", "similarity", "blob_disambiguated"]
 PROBLEMS = ["commit_hash", "path", "side", "blob", "legacy_lines", "error"]
 
 
@@ -37,23 +37,31 @@ def compare_files(sha, files, details, diagnostics):
         left, right = dict(a.bases), dict(b.bases)
         for name in sorted(left.keys() & right.keys()):
             if left[name] != right[name]:
-                bases.append((sha, "bases", path, name, "", path, name, "", "", ""))
+                bases.append((sha, "bases", path, name, "", path, name, "", "", "", False))
         before.extend(Located(path, fn) for fn in a.functions)
         after.extend(Located(path, fn) for fn in b.functions)
 
     if failures:
         bases.clear()
     details.extend(bases)
-    events = [] if failures else match_functions(before, after)
+    removed = Counter(x for _, x, y, _, _ in files if x and not y)
+    added = Counter(y for _, x, y, _, _ in files if y and not x)
+    destinations = {y: path for path, x, y, _, _ in files if not x and added[y] == 1}
+    relocated = {path: destinations[x] for path, x, y, _, _ in files
+                 if not y and removed[x] == 1 and x in destinations and not failures}
+    events = [] if failures else match_functions(before, after, relocated)
     counts = Counter(e.kind for e in events)
     for event in events:
         details.append((sha, event.kind, *describe(event.old), *describe(event.new),
-                        event.signature_changed, event.similarity))
+                        event.signature_changed, event.similarity, event.blob_disambiguated))
     return {
         "commit_hash": sha, "python_files": len(files),
         "parse_status": ("failed" if failures else "legacy" if legacy else "native" if files else "no_python"),
         "unchanged_ast_files": unchanged, "base_changes": len(bases),
         "signature_changes": sum(e.signature_changed for e in events),
+        "relocated_files": len(relocated),
+        "relocated_defs": sum(item.path in relocated for item in before),
+        "blob_disambiguated": sum(e.blob_disambiguated for e in events),
         **{k: counts[k] for k in EVENTS},
     }
 

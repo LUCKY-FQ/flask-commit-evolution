@@ -23,13 +23,15 @@ class Event:
     old: Located | None
     new: Located | None
     similarity: float | None = None
+    blob_disambiguated: bool = False
 
     @property
     def signature_changed(self):
         return bool(self.old and self.new and self.old.fn.signature != self.new.fn.signature)
 
 
-def match_functions(before: list[Located], after: list[Located]) -> list[Event]:
+def match_functions(before: list[Located], after: list[Located],
+                    relocated: dict[str, str] | None = None) -> list[Event]:
     """先消除原位未改定义，再追踪位置、名称与实现变化，拒绝多义配对。"""
     left, right = dict(enumerate(before)), dict(enumerate(after))
     events = []
@@ -59,6 +61,14 @@ def match_functions(before: list[Located], after: list[Located]) -> list[Event]:
     # 跨文件或跨类的严格匹配保留名称、签名、装饰器、函数体和文档。
     for i, j in pairs(lambda x: x.fn.exact):
         events.append(Event("moved", left.pop(i), right.pop(j), 1.0))
+
+    # 多个文件包含完全相同的函数时，以唯一的整文件迁移和原始行号消歧。
+    if relocated:
+        locations = {(x.path, x.fn.line): j for j, x in right.items()}
+        for i, a in list(left.items()):
+            j = locations.get((relocated.get(a.path), a.fn.line))
+            if j in right and a.fn.exact == right[j].fn.exact:
+                events.append(Event("moved", left.pop(i), right.pop(j), 1.0, True))
 
     # 先检测名称改变但签名和函数体不变的非平凡定义。
     for i, j in pairs(lambda x: (x.fn.signature, x.fn.body)):
