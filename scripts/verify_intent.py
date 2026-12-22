@@ -19,10 +19,11 @@ REPO = ROOT / "data/raw/flask"
 REV = "49943b5a94413a530761350f04e896f76e8d620e"
 
 
-def draw(commits, prior, tables):
+def draw(commits, prior, tables, *, extra=(), seed=314159):
     """抽样只用历史记录、旧清单和补丁，不依赖任何版本的预测。"""
     regular = commits.loc[~commits.is_merge, "commit_hash"]
     excluded = set(regular.iloc[:32])
+    excluded.update(extra)
     for path in (ROOT / "data/sample/commits.csv", prior / "review50.csv",
                  prior / "holdout150.csv", tables / "table_ast_cases.csv"):
         excluded.update(pd.read_csv(path, usecols=["commit_hash"]).commit_hash)
@@ -42,7 +43,7 @@ def draw(commits, prior, tables):
     seen_patches = {patches.get(h) for h in excluded} | {None}
     pool = sorted(h for h in set(regular) - excluded if title(h) and title(h) not in seen_titles
                   and patches.get(h) not in seen_patches)
-    rng = random.Random(314159)
+    rng = random.Random(seed)
     rng.shuffle(pool)
     chosen = []
     for h in pool:
