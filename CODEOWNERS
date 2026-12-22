@@ -1,13 +1,11 @@
-# 上传前请把 @xxx 占位替换为每位组员的真实 GitHub 账号
-# 模块负责人（右侧可写多人，空格分隔）
-
-/config/                      @成员A账号
-/src/collect/                 @成员A账号
-/src/analyze/classify.py      @成员B账号
-/src/analyze/trends.py        @成员B账号
-/src/analyze/contributors.py  @成员C账号
-/src/analyze/releases.py      @成员C账号
-/src/viz/                     @成员D账号
-/tests/                       @成员E账号
-/scripts/                     @成员E账号
-/.github/                     @成员E账号
+# 模块负责人
+/config/                      @LUCKY-FQ
+/src/collect/                 @LUCKY-FQ
+/src/analyze/classify.py      @Madokamaes
+/src/analyze/trends.py        @Madokamaes
+/src/analyze/contributors.py  @fulatin
+/src/analyze/releases.py      @fulatin
+/src/viz/                     @chicm520
+/tests/                       @zch-r
+/scripts/                     @zch-r
+/.github/                     @zch-r
