@@ -12,10 +12,10 @@ from .enhance import MODELS
 from .metrics_common import PROJECT_ROOT, write_metrics
 
 
-def coverage(predictions):
+def coverage(predictions, models=MODELS):
     regular = predictions.loc[~predictions.is_merge]
     rows = []
-    for model in MODELS:
+    for model in models:
         known = regular[model].ne("other")
         rows.append((model, len(regular), known.sum(), (~known).sum(), known.mean(),
                      regular[model].ne(regular.baseline).sum()))
@@ -36,7 +36,7 @@ def samples(predictions, subjects, sample_dir=PROJECT_ROOT / "data/sample"):
         yield "holdout150", random.Random(2026).sample(pool, 150)
 
 
-def score(predictions, labels, expected):
+def score(predictions, labels, expected, models=MODELS):
     """按 SHA 对齐，不允许丢行、重复、未标注、额外样本或机器预测列代替标签。"""
     labels = labels.set_index("commit_hash")["review_type"].str.strip()
     if not labels.index.is_unique or set(labels.index) != set(expected):
@@ -49,7 +49,7 @@ def score(predictions, labels, expected):
     truth = labels.loc[expected]
     baseline = p.baseline.eq(truth)
     overall, classes, matrices = [], [], []
-    for model in MODELS:
+    for model in models:
         matrix = pd.crosstab(truth, p[model]).reindex(index=TYPES, columns=TYPES, fill_value=0)
         matrix.index.name = "actual"
         matrices.append(matrix.reset_index().assign(model=model))
