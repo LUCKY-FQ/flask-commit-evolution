@@ -1,0 +1,51 @@
+commit_hash,review_type,notes,ai,ai_notes
+055cdc2625c0cdf8cea87524f5c6bcf07f7e5005,refactor,移除 CLI 手动传递 as_module/prog_name 的冗余逻辑，交由 Click 自动推断程序名，属于实现简化重构,refactor,src/flask/cli.py 与 __main__.py 移除 as_module 分支和手填的程序名，统一由 Click 识别模块启动方式。
+ed70b42798a31bce951917ff22b996c810e2c3a9,fix,修复 send_from_directory 在 Windows 路径分隔符及绝对路径校验上的安全漏洞，防止任意文件下载,fix,send_from_directory 检查平台特有分隔符及绝对路径，堵住 Windows 上可能读取指定目录外文件的缺口。
+af3b73f70d5fce72181530d384519ae31d77c772,refactor,内联 _json_escapes_slashes 判断并简化 _tojson_filter 参数转发，属于小型源码重构,refactor,flask.py 将 JSON 斜杠转义判断移到 _tojson_filter 定义处并统一转发参数，保留按需转义的处理。
+2abb7513dc52e9d9f2c73dde91f3b89d8f9492e4,feat,在 Config.__init__/from_pyfile/from_file 的类型标注中扩展支持 os.PathLike 类型,fix,Config 构造器及 from_pyfile、from_file 的类型注解补上原已有效的 os.PathLike 路径，修正静态类型约束过窄的问题。
+5207c69064898f513c0b08110514f3fd39e5a4a5,docs,仅修改 docs/quickstart.rst，修正文档拼写错误并清理行尾空格,docs,docs/quickstart.rst 修正尾斜杠说明中 omitted 的拼写并去掉行尾空格。
+3bec75d230507335eaf9066605d3893e185b9e11,fix,在 send_file 使用 X-Sendfile 时补设 Content-Length 响应头，修复 #447,fix,send_file 在 X-Sendfile 分支按文件大小补上原先遗漏的 Content-Length 响应头。
+7e4b705b3c7124bc5bdd4051705488d8bb31eb5b,docs,仅重命名文档文件 docs/deploying/others.rst 为 wsgi-standalone.rst,docs,仅将部署指南 docs/deploying/others.rst 改名为 wsgi-standalone.rst。
+9beee51b0b1c190a90bdfae946a66ca0dddf0631,docs,仅修改 docs/config.rst，补充说明 SERVER_NAME 可包含端口号,docs,docs/config.rst 补充 SERVER_NAME 可以包含端口的说明，示例改为 localhost:5000。
+c24f8c8199f8ceda7a7cfb5e91773eba595f5b67,fix,修正默认会话 Cookie 域名行为，不再回退至 SERVER_NAME 以避免子域名暴露及 localhost/IP 警告，并弃用 is_ip,fix,SessionInterface.get_cookie_domain 取消从 SERVER_NAME 推导域名，避免未显式设置时会话 Cookie 意外覆盖子域。
+1e4e578d73b78e2e11696b2e2d0763fd00367521,feat,在 Flask 应用对象上新增 self.extensions 字典属性供扩展存储状态（versionadded 0.7）,feat,flask/app.py 为每个应用初始化 extensions 字典，供扩展按名称保存各自的应用状态。
+08ad8aabfea88c1c3367c1c1ba6b97aa40faf18c,docs,仅修改 docs/security.rst，移除过时的 X-XSS-Protection 文档建议,docs,docs/security.rst 删除建议设置 X-XSS-Protection 的整段说明、示例及外链。
+165af0a090e229e94ccd93896efc15b9fe0488da,chore,更新开发依赖清单（requirements/*.txt、pre-commit 及 CI 动作版本）并应用新版本 ruff 的微小格式调整,chore,requirements 下的开发、测试和文档等依赖批量升级，工作流也只更新动作版本，源码仅调整断言排版。
+0997e7c8d16c0cb0cb2a0fec72d56f45bc64d709,docs,仅修改 docs/index.rst，删除重复的 :align: right 指令,docs,docs/index.rst 删除首页徽标的右对齐指令，调整文档展示。
+3da165f2f56fe7f1b71242157fd4d02d3e37128f,docs,仅修改 docs/extensiondev.rst，修正文档拼写错误（scrip -> script）,docs,docs/extensiondev.rst 将 zip_safe 指南中的 setup scrip 拼写改为 setup script。
+98a26cfb425aef527ce5ace06f3a8e7cac186a6a,docs,仅修改 docs/installation.rst，更新文档中支持的 Python 版本说明,docs,docs/installation.rst 将文档列出的 Python 3 支持起点从 3.4 调整为 3.5。
+d3987808521a7d4b0331e6b154499d99d1fc5ec7,docs,仅修改 docs/api.rst，补充可自定义 URL 转换器的文档说明,docs,docs/api.rst 在路由转换器列表后补充可用 Flask.url_map 定义自定义转换器的说明。
+f4269b1fe7fe4c17a99bc7ca0dddafd17bed14e9,docs,仅更新文档资源文件 docs/logo.pdf,docs,差异仅替换 docs/logo.pdf 二进制文件，提交说明确认其用途为更新 PDF 文档标志。
+8d49440d8b881b2df2c10085a58d3a4e4085147e,docs,仅修改 docs/testing.rst，在测试文档中新增上下文绑定对象示例,docs,docs/testing.rst 用 test_request_context 示例演示如何在临时请求上下文中读取路径和查询参数。
+c18f032a822fa6db560c440d7faa7c615826aa30,ci,新增 tox.ini 多版本 Python 测试矩阵配置、Makefile 的 tox-test 任务及 .gitignore 忽略项,ci,Makefile 新增 tox-test 目标，tox.ini 编排 Python 2.5 至 2.7 环境自动运行已有的 make test。
+92dbe3153a9e0c007ecd1987ccd5f3d796c901af,docs,在 Makefile 的文档发布目标中增加 epub 构建上传，并在文档侧边栏模板中添加 ePub 下载链接,docs,Makefile 的 upload-docs 新增 EPUB 构建和上传步骤，侧栏同步提供下载链接，目的是增加文档阅读格式。
+ffbab00cd1c9ef89ab795b14b187334766556be7,docs,仅修改 docs/api.rst，修正文档拼写错误（roule -> rule）,docs,docs/api.rst 将路由参数表里误拼的 URL roule 改为 URL rule。
+e9386a72738bfc77cbfbce6c648f8b638dd7b836,refactor,删除 flask/app.py 中已弃用的 request_globals_class 兼容属性及其 getter/setter 方法，属于源码清理重构,refactor,flask/app.py 删除转发至 app_ctx_globals_class 的旧 request_globals_class 属性及读写方法，清理迁移后的兼容层。
+af970bd20f2d5c1d36abcb1f300a531c436b5655,docs,仅修改 docs/reqcontext.rst，修正文档语法与格式错误,docs,docs/reqcontext.rst 修订 test_client 上下文示例的语法和 with 标记格式。
+eca5fd1dfdc614c2df876cc32018a7d71f84ea82,fix,将 redirect 默认状态码从 302 修正为 303，使所有 HTTP 方法及 HTMX 等前端库的重定向均正确切换为 GET,fix,两处 redirect 将已有 code 参数的默认值从 302 改成 303，纠正 HTMX 等客户端在非 POST 请求后可能沿用原方法的问题。
+b85425ac1bc04bd6fc5c90192f9454395f95bd3a,fix,消除 flask/app.py 文档字符串中由无效转义 \s 引起的 Python SyntaxWarning 并修正相关引用拼写,docs,flask/app.py 重写异常处理方法的文档字符串，移除触发语法警告的反斜杠转义并修正 HTTPException 引用。
+ee8417dac8364f02524edffddff92329f15b95af,chore,批量更新多个源码文件头部的版权年份（2010 -> 2011），属于日常维护,chore,flask/app.py、config.py 等模块统一将版权年份从 2010 更新到 2011，属于例行版权维护。
+270eb2df2a1606383f50ff079a32240966b43fbc,feat,在 View 与 MethodView 中通过 ensure_sync 支持异步处理函数，并补充文档与测试,feat,views.py 在 View 和 MethodView 调度时通过 current_app.ensure_sync 调用处理函数，支持用协程实现类视图。
+14232513fd618be02e0ab4b223f3105fcdde3cfe,chore,发布 3.0.0 版本，更新 pyproject.toml 版本号与 CHANGES.rst 发布日期,chore,pyproject.toml 去掉 3.0.0 的开发版后缀，CHANGES.rst 同步填写发布日期。
+1b7fad37167095f4c1981ed7987254ff5c6de6c0,chore,将 DebugLogger.getEffectiveLevel 的首个参数名从 x 改为 self 以符合 PEP 8 代码风格规范，不改变行为,chore,flask/logging.py 按 PEP 8 把 getEffectiveLevel 的实例参数从 x 改为 self，判断条件和返回逻辑未变。
+6b9e6a5a52f22bdf6b86b76de1fc7c8e1a635a8f,docs,仅修改 docs/quickstart.rst 与 docs/tutorial/setup.rst，补充部署选项与教程说明,docs,docs/quickstart.rst 增补 Localtunnel 和 Heroku 部署示例，教程也标明配置片段在 flaskr.py 中的放置位置。
+d3d8a4694a9c1601e213d6b5f27fab34615609b7,refactor,在 flask/exthook.py 中新增 ExtDeprecationWarning 弃用警告并更新升级文档，推进扩展导入从 flask.ext 向 flask_xxx 迁移,refactor,flask/exthook.py 保留旧扩展导入机制并发出弃用警告，引导从 flask.ext.foo 迁移到 flask_foo。
+24498afed5075583ecd5667b105b4a315a25051e,chore,标准化 setup.py、setup.cfg、MANIFEST.in 等打包与项目元数据，移除旧 Makefile 与发布脚本,chore,setup.py 改用 find_packages 并统一许可证和 Python 版本等打包元数据，同时清理 MANIFEST.in 和旧发布脚本。
+fc85bf42ae8fcd6cc76c734d0871bb78ad2a8f06,docs,仅修改 docs/patterns/appfactories.rst，优化应用工厂与扩展章节文档说明,docs,appfactories.rst 新增扩展与工厂配合使用的小节，通过 SQLAlchemy 示例说明如何延迟调用 db.init_app。
+574e81f9c8bbdc41958e1e7a7613633b091101f8,fix,修复 setup.py 中错误的 modules 参数名为 py_modules，同时补充 quickstart 命名提示,fix,setup.py 把错误的 modules 参数改为 py_modules 以正确打包 flask 单文件模块，同时在快速入门提示同名冲突。
+7290981cef49058b9c53f8a4465cf85537c0d22d,docs,仅在 flask/sessions.py 中为 SessionMixin 属性补充注释/文档字符串，无代码逻辑改动,docs,flask/sessions.py 给 SessionMixin 的持久化、新建状态和修改检测属性补充解释性注释。
+a4bada52d0c5442011665eb1ad4bdb61c06d28fe,ci,仅修改 .github/workflows/ 下的工作流配置，升级 2 个 GitHub Actions 版本,ci,lock.yaml 和 publish.yaml 仅更新工作流中锁帖和发布到 PyPI 的 Action 引用，变更对象是自动化步骤。
+84ad89ffa4390d3327b4d35983dbb4d84293b8e2,feat,新增生产模式默认日志处理与 LOGGER_HANDLER_POLICY 配置项，并同步更新文档与测试,feat,flask/logging.py 新增生产环境错误日志处理器，并通过 LOGGER_HANDLER_POLICY 配置默认处理器在哪些环境启用。
+2952e6a323e085d1547461b89184e2239090fe1a,ci,仅修改 .github/dependabot.yml，为 github-actions 添加自动依赖更新配置,ci,.github/dependabot.yml 新增按月检查 GitHub Actions 更新的自动任务，重点是配置调度。
+0fccfe711fda524f216f82263bb83787a75035fd,refactor,将会话逻辑从 Flask 类抽离为可替换的 session_interface 接口并将 flask.session 迁移至 flask.sessions，属于架构重构,refactor,Flask 将会话读取、保存和空会话处理委托给可替换的 session_interface，默认仍采用安全 Cookie 实现。
+3a35977d5fbcc424688d32154d250bc0bae918d6,chore,调整 .flake8 规则不再全局忽略 E402，并在示例与测试文件中添加局部 noqa 注释，属于代码检查配置维护,chore,.flake8 恢复 E402 检查，仅在示例和测试应用的延迟导入处添加局部 noqa 豁免。
+22219f51e5a15836657bc5553fe90dac2054caef,docs,仅修改 docs/ 下多个文档文件，更新失效外部链接并清理行尾空白,docs,docs 下多处更新 App Engine、SQLAlchemy、示例代码等失效或重定向的外链，顺带删除行尾空格。
+be508c618411d72281672980abb19b2150581943,ci,仅修改 .github/workflows/ 下的工作流配置，升级 3 个 GitHub Actions 版本,ci,.github/workflows 中锁帖、发布和测试流程更新 lock-threads、checkout 与 PyPI 发布动作的固定版本。
+a6cd8f212e762b8f70e00f3341b27799c0fb657a,docs,仅修改 docs/，新增 docs/lifecycle.rst 文档说明应用与请求生命周期,docs,新增 docs/lifecycle.rst 讲解应用初始化、WSGI 和请求处理顺序，并在文档索引中加入入口。
+5fa76f6800fb81a621b63c42725c5502e2520302,test,仅修改 tests/test_basic.py，为 #1338 描述的 before_request 提前返回行为补充测试用例,test,tests/test_basic.py 新增用例，断言 before_request 提前返回内容时视图函数不会执行。
+ed1b34c7249cc79c3287e5becbdfeca6d2155014,docs,在 extreview/approved.rst 中新增 Flask-Mail 扩展审核通过记录文档,docs,extreview/approved.rst 为 Flask-Mail 增补审核日期、获批版本 0.3.4 和许可证，变更限于扩展审核记录。
+0632d53f3debb653359d6da0d061a6eb760a2dff,docs,仅修改 docs/quickstart.rst，在路由转换器表格中补充 string 类型说明,docs,docs/quickstart.rst 在路由转换器表格中补充默认 string 类型及其不匹配斜杠的规则。
+ba82bac3d80400b5520cac7d0a8915414325bcf6,test,仅修改 tests/test_config.py，将测试辅助逻辑改造为 pytest fixtures，按只改测试规则归为 test,test,tests/test_config.py 用 pytest 参数化夹具、临时目录和 monkeypatch 重写加载器与实例路径用例。
+4c08e3a2ba3d42fbee63577bceedfe325f51b81d,docs,仅修改 docs/cli.rst 与文档截图，更新 PyCharm 运行配置说明,docs,docs/cli.rst 更新 PyCharm 运行配置截图和操作步骤，改用 --app hello --debug run 演示调试启动。
+4c27f7a8c4bbe6621681178be716e6270067a3ad,fix,移除有缺陷的 JSONHTTPException/JSONBadRequest 子类，修复 JSON 解析失败时错误生成随机 JSON 响应的行为,fix,wrappers.py 在 JSON 解析失败时恢复抛出 Werkzeug 的 BadRequest，并移除会强制生成 JSON 错误响应的异常子类。
+7a4b6088395387abe4127c9650f9cbaac11a0ec4,feat,在 Module 类中新增 app_errorhandler 装饰器方法，并补充相应单元测试,feat,flask.py 新增 Module.app_errorhandler 装饰器，让模块能为整个应用注册错误处理器，并补充 404 和 500 用例。

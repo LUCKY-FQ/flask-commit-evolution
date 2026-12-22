@@ -10,6 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 from src.analyze import classify, evaluate
+from src.analyze.metrics_common import write_metrics
 from src.analyze.run_intent import MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,17 +58,15 @@ def draw(commits, prior, tables):
     return chosen, repeat
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=DATA / "check-full")
-    parser.add_argument("--ast-dir", type=Path, default=DATA / "evolution-full")
-    parser.add_argument("--run-dir", type=Path, default=DATA / "intent-study/full")
-    parser.add_argument("--human50", type=Path, help="另用 review50 页导出的完整人工标签评分")
-    args = parser.parse_args()
+def score_batch(args, predictions, human_path=None):
     tables = ROOT / "report/tables"
-    if args.human50:
-        path = args.human50
+    if human_path:
+        path = human_path
         expected = pd.read_csv(args.ast_dir / "review50.csv").commit_hash.tolist()
+        sample = pd.read_csv(ROOT / "data/sample/commits.csv")
+        canonical = random.Random(42).sample(sample.loc[~sample.is_merge, "commit_hash"].tolist(), 50)
+        if expected != canonical:
+            raise ValueError("人工复核清单与首版 50 条抽样不匹配")
         result = args.run_dir / "human50"
     else:
         path = tables / "table_intent_ai300.csv"
@@ -75,16 +74,15 @@ def main():
         expected, repeat = draw(commits, args.ast_dir, tables)
         result = args.run_dir / "ai300"
     labels = pd.read_csv(path, keep_default_na=False)
-    if not args.human50:
+    if not human_path:
         if (len(expected) != 300 or labels.commit_hash.tolist() != expected
                 or labels.id.tolist() != list(range(1, 301))
-                or labels.reviewer.tolist() != list("A"*100 + "B"*100 + "C"*100)
+                or labels.reviewer.tolist() != list("A" * 100 + "B" * 100 + "C" * 100)
                 or labels.second_reviewer.tolist() != [repeat.get(i, "") for i in labels.id]
                 or not labels.loc[labels.second_reviewer != "", "second_label"].isin(classify.TYPES).all()):
             raise ValueError("抽样或复读清单不一致，请核对输入快照")
         second = labels[labels.second_reviewer != ""]
         print("AI 复读一致", (second.review_type == second.second_label).sum(), "/", len(second))
-    predictions = pd.read_csv(args.run_dir / "predictions.csv", keep_default_na=False)
     results = evaluate.score(predictions, labels, expected, models=MODELS)
     results["scores"] = results["scores"].rename(columns={"wins": "wins_vs_baseline", "losses": "losses_vs_baseline"})
     d = results["comparison"]
@@ -93,13 +91,58 @@ def main():
     m = win + loss
     prob = min(1., 2 * sum(comb(m, i) for i in range(min(win, loss) + 1)) / 2**m)
     paired = dict(n=len(d), m4=int(a.sum()), m5=int(b.sum()), win=win, loss=loss,
-                  gain=(win-loss)/len(d), exact_p=prob)
+                  gain=(win - loss) / len(d), exact_p=prob)
     result.mkdir(parents=True, exist_ok=True)
     for name, frame in results.items():
         frame.to_csv(result / f"{name}.csv", index=False)
     (result / "paired.json").write_text(json.dumps(paired, indent=2), encoding="utf8")
-    print(results["scores"].to_string(index=False))
+    print(result.name, results["scores"].to_string(index=False), sep="\n")
     print("M4 → M5", paired)
+    return results, labels
+
+
+def report_tables(folder, human, blind, labels):
+    """分别汇总开发样本与留出集。人工标签只与同一 SHA 的首次 AI 判断比较。"""
+    d = human["comparison"].merge(labels[["commit_hash", "ai"]], validate="one_to_one")
+    if len(d) != 50 or not d.ai.isin(classify.TYPES).all():
+        raise ValueError("核对人机一致性需要完整的对应 AI 标签")
+    if set(d.commit_hash) & set(blind["comparison"].commit_hash):
+        raise ValueError("两批提交存在重叠")
+    same = d.actual.eq(d.ai)
+    chance = (d.actual.value_counts(normalize=True) * d.ai.value_counts(normalize=True)).sum()
+    kappa = (same.mean() - chance) / (1 - chance) if chance < 1 else None
+    agreement = pd.DataFrame([dict(n=len(d), agreed=same.sum(), agreement=same.mean(),
+                                   expected_agreement=chance, cohen_kappa=kappa)])
+    errors = d.loc[d.baseline.ne(d.actual) | d.intent.ne(d.actual),
+                   ["commit_hash", "actual", "baseline", "ast", "intent", "intent_rule"]]
+    tables = {"human_ai_agreement": agreement, "misclassification_cases": errors}
+    for source, name in [("scores", "model_comparison"), ("per_class", "classification_metrics")]:
+        tables[name] = pd.concat([human[source].assign(batch="human50"),
+                                  blind[source].assign(batch="ai300")], ignore_index=True)
+    for name, table in tables.items():
+        write_metrics(table, folder / f"table_{name}.csv", list(table))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=DATA / "check-full")
+    parser.add_argument("--ast-dir", type=Path, default=DATA / "evolution-full")
+    parser.add_argument("--run-dir", type=Path, default=DATA / "intent-study/full")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--human50", type=Path, help="仅用 review50 页导出的完整人工标签评分")
+    mode.add_argument("--tables-dir", type=Path, help="使用仓库内两份固定标注，分批评分并生成报告表")
+    args = parser.parse_args()
+    predictions = pd.read_csv(args.run_dir / "predictions.csv", keep_default_na=False)
+    if (not pd.api.types.is_bool_dtype(predictions.is_merge) or not predictions.commit_hash.is_unique
+            or not predictions[list(MODELS)].isin(classify.TYPES).all().all()):
+        raise ValueError("预测表缺少有效的分类或合并标志")
+    if args.tables_dir:
+        path = ROOT / "report/tables/table_human_review50.csv"
+        human, labels = score_batch(args, predictions, path)
+        blind, _ = score_batch(args, predictions)
+        report_tables(args.tables_dir, human, blind, labels)
+    else:
+        score_batch(args, predictions, args.human50)
 
 
 if __name__ == "__main__":
