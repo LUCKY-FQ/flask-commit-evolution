@@ -41,7 +41,7 @@ def plot_monthly(monthly, releases, output, source):
     churn.legend(loc="upper left", ncols=2)
     style.save(
         fig, output, "fig1_monthly_commits", "图 1　月度提交量与代码增删",
-        f"{source}/commits.csv、releases.csv", "竖向虚线标记主要版本发布日期。",
+        source, "竖向虚线标记主要版本发布日期。",
     )
 
 
@@ -62,5 +62,5 @@ def plot_type_share(shares, output, source):
     axis.legend(loc="lower left", bbox_to_anchor=(0, 1), ncols=5)
     style.save(
         fig, output, "fig2_type_share", "图 2　月度提交类型占比",
-        f"{source}/commits.csv", "空白月份无提交。未分类来自空 commit_type，单独列示。",
+        source, "空白月份无提交。未分类来自空 commit_type，单独列示。",
     )
