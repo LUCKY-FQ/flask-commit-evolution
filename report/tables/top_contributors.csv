@@ -1,11 +1,11 @@
-author_id,commits,canonical_name
-au_b99511a0f8,99,David Lord
-au_2c229b7d0e,73,Armin Ronacher
-au_994456d08b,14,Markus Unterwaditzer
-au_0fe1704b90,8,Kenneth Reitz
-au_2282f1d16a,7,Ron DuPlain
-au_79170e4743,6,dependabot[bot]
-au_3615128267,5,Grey Li
-au_5e0f78f9b8,5,Keyan Pishdadian
-au_bbc507a661,5,dependabot-preview[bot]
-au_45ab35c54e,3,Daniel Neuhäuser
+author_id,canonical_name,commits,share,lines_added,lines_deleted,first_commit,last_commit,is_core
+au_2c229b7d0e,Armin Ronacher,977,0.265345,37925,13445,2010-04-06T11:12:57+00:00,2020-07-08T13:53:43+00:00,True
+au_b99511a0f8,David Lord,827,0.224606,51668,50695,2015-10-31T22:17:45+00:00,2026-10-30T15:03:23+00:00,True
+au_994456d08b,Markus Unterwaditzer,133,0.036122,16036,16076,2012-10-16T19:56:51+00:00,2018-11-07T20:04:10+00:00,True
+au_2282f1d16a,Ron DuPlain,88,0.0239,1825,1179,2010-05-12T01:18:42+00:00,2012-07-04T19:27:15+00:00,True
+au_3615128267,Grey Li,62,0.016839,983,451,2017-03-04T10:29:04+00:00,2024-09-22T13:42:35+00:00,True
+au_f172792405,Daniel Neuhäuser,59,0.016024,631,464,2011-08-26T07:13:54+00:00,2014-07-27T11:21:14+00:00,True
+au_2f41c28d6b,pgjones,50,0.01358,7855,6115,2019-03-03T17:34:29+00:00,2024-06-05T12:23:18+00:00,True
+au_5e0f78f9b8,Keyan Pishdadian,32,0.008691,543,517,2015-02-06T19:38:33+00:00,2016-04-04T21:19:10+00:00,True
+au_d4754b99f1,defuz,26,0.007061,509,449,2013-09-26T15:46:30+00:00,2014-11-05T08:42:40+00:00,True
+au_a52f95cdfb,ThiefMaster,22,0.005975,250,128,2013-10-15T19:47:42+00:00,2021-07-06T20:05:31+00:00,True

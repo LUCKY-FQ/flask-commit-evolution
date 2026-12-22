@@ -1,12 +1,15 @@
 # Flask 提交历史图件
 
-在仓库根目录安装 `requirements.txt` 中的依赖后运行：
+当前图件使用截至 2026-11-30 的 Flask 全量历史。先在仓库根目录安装依赖，再执行以下命令。中间指标写入忽略版本控制的 `data/processed/`。
 
 ```powershell
-python -m src.viz.make_all
+python src/collect/run_collect.py --sample-dir data/processed/sample_check
+python -m src.analyze.trends --tables-dir data/processed/metrics
+python -m src.analyze.run_contributors_releases
+python -m src.viz.make_all --metrics-dir data/processed/metrics
 ```
 
-默认使用 `data/sample/`。命令在 `report/figures/` 写入 300 dpi 的 PNG 和文字转为路径的 SVG，并在 `report/tables/` 写入汇总 CSV。可用 `--figures-dir`、`--tables-dir` 指定输出位置。脚本自动选用系统中的中文字体，亦可用 `--font` 指定字体文件。
+指标准备好后，只需执行最后一条命令即可重绘 6 张图的 300 dpi PNG、SVG 版本和 3 张 CSV 汇总表。样本预览可单独运行 `python -m src.viz.make_all --data-dir data/sample --figures-dir data/processed/preview/figures --tables-dir data/processed/preview/tables`。字体可通过 `--font` 指定。
 
 | 编号 | 图文件 | 内容 |
 | --- | --- | --- |
@@ -17,12 +20,12 @@ python -m src.viz.make_all
 | 5 | `fig5_contributor_distribution` | 全体作者提交量长尾与前十名 |
 | 6 | `fig6_contributor_retention` | 按首次观测提交年份分组的 12 个月留存率 |
 
-## 样本口径与抽查
+## 正式指标口径与复核
 
-当前图件基于 A 提供的 300 条随机样本提交和全量标签。样本包含采集阶段保留的合并提交和机器人账号。留存率仅计入截至 `config/repos.yaml` 的 `data_cutoff` 可完整观察 12 个月的作者。发布窗口以 UTC 日期计算，前一个标签日期不计入，当前标签日期计入。
+图 1、2 使用 B 的全部 5,566 条提交，覆盖 200 个月，按 B 的八种类型展示。图 3 按 C 的年度 bus_factor.csv 展示集中度。图 4、5 分别取自 C 的 release_metrics.csv、contributors.csv。图 6 从源提交按 C 的过滤规则计算首次提交后 12 个月内再次提交的比例，只计入截至截止日可完整观测 12 个月的作者。
 
-- 2024 年 4 月有 2 条样本提交，新增 7 行，Top 1 的提交占比为 50%。
-- 2024 年 4 月两条样本提交的 `commit_type` 均为空，未分类占比为 100%。
-- 样本中 3.1.0 与前一个标签相隔 20 天，该发布窗口内有 2 条样本提交。
+- 2024 年 4 月有 24 次提交，新增 1,560 行、删除 1,351 行。
+- C 排除 1,734 条合并提交和余下的 150 条机器人提交，共 3,682 条有效提交、833 位作者。全周期覆盖 50% 和 80% 提交分别需要 3 人和 159 人。
+- 3.1.0 对应窗口为 20 天，包含 19 条有效提交、2 位作者。窗口按 UTC 日期左开右闭。
 
-`--data-dir` 可切换到另一套符合 `docs/data_dictionary.md` 的 `commits.csv`、`authors.csv` 和 `releases.csv`。正式报告图件需要接入 B、C 的指标 CSV 后重绘并对账。当前契约仍只有源表字段，图件使用源表生成上述样本统计。
+年度汇总表沿用 B 的提交口径，头部作者表和版本窗口表沿用 C 的有效提交口径。

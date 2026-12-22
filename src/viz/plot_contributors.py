@@ -5,7 +5,7 @@ from matplotlib.ticker import MaxNLocator, PercentFormatter
 from . import style
 
 
-def plot_concentration(metrics, output, source):
+def plot_concentration(metrics, output, source, axis_period):
     fig, (share, bus) = style.figure(2, sharex=True)
     share.plot(metrics.index, metrics["top5"], marker=".", color=style.TEAL, label="前 5 名")
     share.plot(metrics.index, metrics["top1"], marker=".", color=style.BLUE, label="第 1 名")
@@ -18,11 +18,11 @@ def plot_concentration(metrics, output, source):
     bus.set_ylim(bottom=0)
     bus.yaxis.set_major_locator(MaxNLocator(integer=True))
     bus.set_ylabel("巴士系数（人）")
-    bus.set_xlabel("提交月份（UTC）")
+    bus.set_xlabel(axis_period)
     bus.legend(loc="upper left", ncols=2)
     style.save(
         fig, output, "fig3_contributor_concentration", "图 3　核心贡献者占比与巴士系数",
-        f"{source}/commits.csv", "巴士系数为达到相应提交覆盖率所需的最少人数。无提交月份留空。",
+        source, "巴士系数为达到相应提交覆盖率所需的最少人数。",
     )
 
 
@@ -44,7 +44,7 @@ def plot_author_distribution(totals, output, source):
     top.legend(loc="lower right")
     style.save(
         fig, output, "fig5_contributor_distribution", "图 5　贡献者长尾与头部排名",
-        f"{source}/commits.csv、authors.csv", "按归一化作者 ID 汇总提交数。",
+        source, "按归一化作者 ID 汇总提交数。",
     )
 
 

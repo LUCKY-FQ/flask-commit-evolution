@@ -24,6 +24,6 @@ def plot_release_cadence(releases, output, source):
         activity.set_xticks(ticks, releases.loc[ticks, "tag"], rotation=30, ha="right")
     style.save(
         fig, output, "fig4_release_cadence", "图 4　版本发布间隔与版本间活跃度",
-        f"{source}/releases.csv、commits.csv",
+        source,
         "窗口按 UTC 日期左开右闭。首个标签无前置窗口，同日标签间隔为 0 天。",
     )
