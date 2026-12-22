@@ -20,18 +20,26 @@ from .sample_metrics import (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, help="数据契约源表目录")
+    parser.add_argument("--data-dir", type=Path, help="源表目录；单独指定时生成源表预览")
     parser.add_argument("--metrics-dir", type=Path, help="B、C 的同批次指标目录")
-    parser.add_argument("--figures-dir", type=Path, default=Path("report/figures"))
-    parser.add_argument("--tables-dir", type=Path, default=Path("report/tables"))
+    parser.add_argument("--figures-dir", type=Path)
+    parser.add_argument("--tables-dir", type=Path)
     parser.add_argument("--config", type=Path, default=Path("config/repos.yaml"))
     parser.add_argument("--font", type=Path, help="指定中文字体文件")
     args = parser.parse_args()
 
+    metrics = args.metrics_dir
+    if metrics is None and args.data_dir is None:
+        metrics = Path("data/processed/metrics")
+    data = args.data_dir or metrics.parent
+    if metrics is not None and not (metrics / "monthly_trends.csv").is_file():
+        parser.error(f"{metrics} 缺少正式指标。请按 report/figures/README_figures.md 生成 B、C 指标。")
+    output = Path("report") if metrics is not None else Path("data/processed/preview")
+    figures_dir = args.figures_dir or output / "figures"
+    tables_dir = args.tables_dir or output / "tables"
+
     with args.config.open(encoding="utf-8") as stream:
         cutoff = pd.Timestamp(yaml.safe_load(stream)["data_cutoff"])
-    metrics = args.metrics_dir
-    data = args.data_dir or (metrics.parent if metrics else Path("data/sample"))
     source = data.as_posix()
     if metrics:
         monthly = pd.read_csv(metrics / "monthly_trends.csv", parse_dates=["month"]).set_index("month")
@@ -65,15 +73,15 @@ def main():
         inputs = [f"{source}/commits.csv、releases.csv", f"{source}/commits.csv",
                   f"{source}/commits.csv", f"{source}/releases.csv、commits.csv", f"{source}/commits.csv、authors.csv"]
     cohorts = retention_metrics(commits, cutoff)
-    args.figures_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
     style.configure(args.font)
-    plot_monthly(monthly, release_windows, args.figures_dir, inputs[0])
-    plot_type_share(shares, args.figures_dir, inputs[1])
-    plot_concentration(concentration, args.figures_dir, inputs[2], axis_period)
-    plot_release_cadence(release_windows, args.figures_dir, inputs[3])
-    plot_author_distribution(totals, args.figures_dir, inputs[4])
-    plot_retention(cohorts, args.figures_dir, source)
-    write_tables(args.tables_dir, monthly, totals, release_windows)
+    plot_monthly(monthly, release_windows, figures_dir, inputs[0])
+    plot_type_share(shares, figures_dir, inputs[1])
+    plot_concentration(concentration, figures_dir, inputs[2], axis_period)
+    plot_release_cadence(release_windows, figures_dir, inputs[3])
+    plot_author_distribution(totals, figures_dir, inputs[4])
+    plot_retention(cohorts, figures_dir, source)
+    write_tables(tables_dir, monthly, totals, release_windows)
 
 
 if __name__ == "__main__":
