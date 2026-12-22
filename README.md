@@ -5,7 +5,8 @@
 - 数据截止日：2026-11-30（含当天），时间统一使用 UTC
 - 技术栈：Python 3.11、PyDriller、GitPython、pandas、matplotlib、pytest、GitHub Actions
 - 数据契约：[docs/data_dictionary.md](docs/data_dictionary.md)
-- 方法、口径与结果：[report/commit_evolution.md](report/commit_evolution.md)
+- 统稿报告：[report/final_report.md](report/final_report.md)（Word 版：[report/开源项目提交历史演化分析_Flask.docx](report/开源项目提交历史演化分析_Flask.docx)）
+- 专题方法与扩展结果：[report/commit_evolution.md](report/commit_evolution.md)、[report/figures/README_figures.md](report/figures/README_figures.md)
 
 ## 小组成员与分工
 
@@ -107,7 +108,7 @@ python scripts/export_contributions.py
 # 默认：report/tables/contribution_appendix.csv（列：rank, author, commits, share）
 ```
 
-附录脚本等价于在当前 `HEAD` 执行 `git shortlog -sn --no-merges`（非终端环境下 Git 需要显式给出 `HEAD`），只统计非合并提交，按提交数降序排列；`share` 为六位小数占比。报告终稿与图表/指标核对清单见 [report/commit_evolution.md](report/commit_evolution.md)、[report/figures/README_figures.md](report/figures/README_figures.md)。
+附录脚本等价于在当前 `HEAD` 执行 `git shortlog -sn --no-merges`（非终端环境下 Git 需要显式给出 `HEAD`），只统计非合并提交，按提交数降序排列；`share` 为六位小数占比。统稿终稿与 Word 版分别为 [report/final_report.md](report/final_report.md)、[report/开源项目提交历史演化分析_Flask.docx](report/开源项目提交历史演化分析_Flask.docx)；B 的专题方法与扩展结果、D 的图表核对清单见 [report/commit_evolution.md](report/commit_evolution.md)、[report/figures/README_figures.md](report/figures/README_figures.md)。
 
 数据文件约定（12/22 冻结）见 [docs/data_dictionary.md](docs/data_dictionary.md)：`commits.csv`、`file_changes.csv`、`releases.csv`、`authors.csv` 以及 `metrics/*.csv`。任何 CSV 结果均由脚本重新生成，不提交 `data/raw/`、`data/processed/` 与虚拟环境。
 
