@@ -1,0 +1,8 @@
+commit_hash,is_merge,py_churn,edits,moved,move_candidate,rename_candidate,signature_changes,base_changes,python_files,unchanged_ast_files
+ca278a8694f42e569a6d9f7d71c669465019bf06,False,16328,0,324,0,0,0,0,41,0
+3550b26071e0f392ad67ece2ea5057a292bdc528,False,9861,0,294,0,0,0,0,75,0
+961db8ad7290f1bd91058b11a5de31e27bf28563,False,9208,0,264,0,0,0,0,31,1
+a64588f87a2bd7ba557814ec039e3b2af2ce842d,False,7386,0,118,0,0,0,0,6,0
+025589ee766249652e2e097da05808fe64911ddc,False,7251,0,0,0,0,0,0,63,62
+0ec7f713d679ceed2c605e62ac5d38d579f29fa0,False,2975,22,53,5,0,9,0,10,0
+1d8b53f782570b56296d7682cbbf104b6737e805,True,4945,26,79,3,0,8,2,12,0
