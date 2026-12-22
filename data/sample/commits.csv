@@ -1,0 +1,301 @@
+repo,commit_hash,author_name,author_email,author_id,author_date,commit_type,lines_added,lines_deleted,files_changed,is_merge
+flask,3b36bef2e6165bb4dad73d17f23ee1879e99f497,Armin Ronacher,mitsuhiko@nausicaa.local,au_2c229b7d0e,2010-04-08T17:03:15+00:00,,198,28,4,False
+flask,574e81f9c8bbdc41958e1e7a7613633b091101f8,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-11T00:46:44+00:00,,5,2,2,False
+flask,03168a5d53457fdb8676a4ac9fca0f76a23c6852,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-11T15:58:45+00:00,,30,89,7,False
+flask,61d07b8be9beae54d1c367adfc845dcf30a1512a,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-16T10:29:52+00:00,,4,1,1,False
+flask,5348eff4457a528cd605bbbd5e0152c282819962,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-16T11:45:52+00:00,,2,2,1,False
+flask,84899948be190a5e180fdccb25e6d7a8498fee7c,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-19T00:45:44+00:00,,1,1,1,False
+flask,af3b73f70d5fce72181530d384519ae31d77c772,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-20T17:03:18+00:00,,5,9,1,False
+flask,36e24299e35cd0c6a593d9eea3130a7737a15eea,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-04-25T12:54:33+00:00,,59,0,3,True
+flask,8d49440d8b881b2df2c10085a58d3a4e4085147e,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-02T09:45:40+00:00,,19,0,1,False
+flask,f4269b1fe7fe4c17a99bc7ca0dddafd17bed14e9,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-12T00:06:40+00:00,,0,0,1,False
+flask,54c3df60cd533ea80d347f6715ee84f6a560b5d5,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-17T21:21:22+00:00,,2,2,1,False
+flask,672eaf7abf1452750688eeb4e294aca22cd3272a,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-27T11:34:56+00:00,,1,1,1,True
+flask,8e4bcaf57630b5449999594063ffe8dc104e316a,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-28T19:21:28+00:00,,10,1,2,False
+flask,7a4b6088395387abe4127c9650f9cbaac11a0ec4,Simon Sapin,simon.sapin@exyr.org,au_2a8b403a1c,2010-05-31T14:19:42+00:00,,34,1,2,False
+flask,a6617f44c0416c6877d930b312e1f64df08eca0e,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-05-31T15:50:31+00:00,,10,0,1,False
+flask,a38dcd5e2bed1bcf2c1fc319fa9c3bc35e360fe0,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-04T11:42:00+00:00,,72,30,3,False
+flask,e5d82020384ae527c36424b52612bbe625db9268,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-05T08:32:06+00:00,,5,0,1,False
+flask,3f7ab1797730b8d07497744878d109baa9b235a5,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-06T14:28:47+00:00,,6,1,2,False
+flask,70dc2b66a0d02a23546ad8d48b7fca1c21997ae6,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-16T11:14:54+00:00,,4,6,2,False
+flask,c0abdc4fa5bd63d38974a0c8f28d4b3ba6ca5eb3,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-18T20:01:11+00:00,,9,0,2,False
+flask,a7d83a9f8008a58813e4495dd8b00d14214a51ad,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-25T12:59:31+00:00,,2,3,1,False
+flask,e3f440d80ffedcc2adb0f058e06a3ee6c56710d9,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-25T21:19:00+00:00,,12,0,1,False
+flask,4ab21cd7489e6a7b4e64beda7d8e44fd93557964,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-26T00:30:58+00:00,,10,0,1,False
+flask,27ce5cc0a139d06ed83bd60ace20ad38cdf4ec8f,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-26T14:02:36+00:00,,2,0,1,False
+flask,3da165f2f56fe7f1b71242157fd4d02d3e37128f,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-26T15:14:17+00:00,,1,1,1,False
+flask,c18f032a822fa6db560c440d7faa7c615826aa30,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-26T23:29:21+00:00,,9,0,3,False
+flask,ed1b34c7249cc79c3287e5becbdfeca6d2155014,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-29T09:03:56+00:00,,11,0,1,False
+flask,138faab1213bd4010d8cfeb505b0e5f9aafd1345,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-07-29T22:03:25+00:00,,1,1,1,True
+flask,2a73bbc436041875f81aeffd5b8f13c6da8fcf19,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-08-20T09:16:18+00:00,,14,0,3,False
+flask,1e4e578d73b78e2e11696b2e2d0763fd00367521,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-09-12T20:18:08+00:00,,16,0,1,False
+flask,1c24b62727704016813a44d7c677ead0b6638c91,Francisco Souza,francisco@franciscosouza.net,au_bbef73a759,2010-10-31T03:55:06+00:00,,2,2,1,False
+flask,ed70b42798a31bce951917ff22b996c810e2c3a9,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2010-12-23T13:15:18+00:00,,11,1,1,False
+flask,785e94bf1e914c00a74b92e3549f86826d947f5b,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-01-24T12:50:14+00:00,,4,0,2,False
+flask,0bf777ed81d5296fb722931d35e5db4333e3de39,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-02-05T16:41:02+00:00,,4,6,2,False
+flask,4046d3bd30729324ff4548a42dfcc2d4f821bb5d,matt swanson,mdswanson@sep.com,au_3083575ee6,2011-03-14T00:47:40+00:00,,4,4,1,False
+flask,15ae22494df135b0e332aefb9abc43fb42a87d4c,matt swanson,mdswanson@sep.com,au_3083575ee6,2011-03-14T00:47:57+00:00,,3,3,1,False
+flask,5cc40f4728d5b5356cf49b7dfaa2b130e0b0aedf,Aaron Kavlie,akavlie@gmail.com,au_ffe59cf436,2011-03-14T14:36:33+00:00,,8,3,1,False
+flask,15c937b316b16b12df2375c706bcc93e3d37d33e,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2011-05-01T20:36:51+00:00,,0,9,1,False
+flask,9beee51b0b1c190a90bdfae946a66ca0dddf0631,Simon Sapin,simon.sapin@exyr.org,au_2a8b403a1c,2011-05-30T19:32:01+00:00,,3,2,1,False
+flask,5e91b0c352d6493b2669c6da413fd0ed65cb6b7c,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-06-05T11:52:40+00:00,,65,1,1,False
+flask,0e98a080976f39e20aa6f18e8a335aa23d9334f7,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-06-25T10:26:07+00:00,,7,1,1,False
+flask,8232aaebaf9829a7b520448be0bd0b587717fc39,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-06-26T22:35:38+00:00,,18,0,2,True
+flask,5aabc4070096b6e9dca56b62b8afb514d641f5cd,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-06-28T21:36:39+00:00,,7,0,1,False
+flask,805276a8aaa84ba56041d102c283929e782c3c89,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-06T08:25:52+00:00,,1,1,1,True
+flask,0fccfe711fda524f216f82263bb83787a75035fd,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-07T09:27:22+00:00,,59,49,6,False
+flask,7290981cef49058b9c53f8a4465cf85537c0d22d,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-07T10:31:57+00:00,,7,0,1,False
+flask,2a4d3ef1168e0ea1733898527229961c9ddafced,Reisen,reisen@hellokitty.com,au_02deeead5c,2011-07-08T14:46:16+00:00,,11,0,1,False
+flask,6ca321c97989705b354ecb4fa06aed3ca4360542,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-14T12:25:50+00:00,,3,0,1,False
+flask,2866ccda1fe19a42adc735d75abaf304f8aed27b,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-15T16:03:48+00:00,,17,10,7,False
+flask,34c4709d0674607afb32d3ef48738cd0c8003769,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2011-07-23T18:15:01+00:00,,4,3,1,True
+flask,79aa4ac14d8d1d4a9fb93595d94c7d806f3dd5b3,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-07-27T20:34:34+00:00,,23,7,5,True
+flask,3400b78db23fbd305cb11368946be1bf280e2696,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-05T14:51:45+00:00,,1,1,1,False
+flask,acac64e36a046cebae07bee7f3e8106b4a80288a,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-08T19:46:53+00:00,,13,11,3,False
+flask,68473291344629dff3955fdc07776f2fca7b9b69,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-09T12:51:06+00:00,,68,2,3,False
+flask,485a6c332b1cd10495f6f3aafe2690e07f01b422,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-25T19:49:53+00:00,,30,30,1,False
+flask,b256e9f36c6d170e7209a577efcac2503c8e48e3,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-26T13:05:08+00:00,,12,11,1,False
+flask,e509d25d32965a8afd7ca98d67ee6f5a6af11cc8,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-08-26T16:35:47+00:00,,27,12,2,False
+flask,780297e2bb6939ea9ed6a40846f3dc3fb7dcddc9,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2011-08-31T15:33:17+00:00,,121,2,4,True
+flask,ee8417dac8364f02524edffddff92329f15b95af,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-09-01T14:57:00+00:00,,14,14,14,False
+flask,7331ae3df58bdf322122010e598b7e7bb793daea,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-09-03T15:13:01+00:00,,18,38,1,False
+flask,8840973a337757ba5b7dab0df00a82d8489d3a06,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-09-18T10:50:56+00:00,,1,1,1,False
+flask,d16c6abf533264a19b58596010bd2dfb4d94f1d1,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2011-10-13T11:34:13+00:00,,1,1,1,True
+flask,d50a0b495566fa39ab30c79848dee3bdb3457201,awsum,comrad.awsum@gmail.com,au_93623ce027,2012-01-07T19:11:35+00:00,,1,1,1,False
+flask,1f20a11284e3e9bcfc08939c48e3ab590da7c7a4,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2012-01-16T14:23:40+00:00,,8,1,1,False
+flask,92dbe3153a9e0c007ecd1987ccd5f3d796c901af,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2012-01-24T23:00:14+00:00,,3,1,2,False
+flask,6b9e6a5a52f22bdf6b86b76de1fc7c8e1a635a8f,Kevin Burke,kevin@twilio.com,au_6d009e83e2,2012-03-12T03:20:32+00:00,,46,10,2,False
+flask,7e4b705b3c7124bc5bdd4051705488d8bb31eb5b,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2012-04-01T14:54:00+00:00,,102,102,2,False
+flask,f267f9302a532f0f4a0b29b700841060ee058c64,Ron DuPlain,ron.duplain@gmail.com,au_2282f1d16a,2012-04-01T22:39:49+00:00,,0,1,1,True
+flask,9c48387072128c32dde06dc9a6e812195f18012d,Dmitry Shevchenko,dmishe@gmail.com,au_b441bbbc06,2012-04-08T23:09:12+00:00,,0,3,1,False
+flask,ffbab00cd1c9ef89ab795b14b187334766556be7,Natan,kuyanatan.nlao@gmail.com,au_513b82a603,2012-04-18T02:28:28+00:00,,1,1,1,False
+flask,4df3bf2058954624f9376fd16774a769299dc40a,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-08-11T01:36:14+00:00,,172,1,5,False
+flask,69e419e020ea731a5bf4d4e95a6227761f01bcc7,pinchsp,spappier@gmail.com,au_bee5995dd1,2012-09-04T03:51:45+00:00,,3,3,1,False
+flask,7fc0ddb57c0fed629924863c7672707346219dbd,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-09-15T23:52:51+00:00,,24,16,13,True
+flask,3bec75d230507335eaf9066605d3893e185b9e11,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-10-07T13:24:03+00:00,,2,0,2,False
+flask,301e244df3dc747a73e2564a046976af5d0164eb,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-10-07T20:59:52+00:00,,1,1,1,False
+flask,5e88c8184d19851c4ccc9a74595819bbe374e839,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-10-08T04:48:13+00:00,,3,19,2,False
+flask,2b885ce4dc3f6b2ea2707a39a8198a84d7ad3991,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-10-30T14:47:17+00:00,,17,0,2,False
+flask,2fabc65505d697d5c22f3f3a164222cf6a7cf3b2,Kenneth Reitz,me@kennethreitz.com,au_0fe1704b90,2012-11-16T01:58:36+00:00,,1,1,1,True
+flask,823bebf13a35f22d867bc3fdb0ef2cae20aa4cd4,Kenneth Reitz,me@kennethreitz.com,au_0fe1704b90,2012-12-13T00:18:25+00:00,,1,1,1,True
+flask,ab3d9d12c6f16712895735903cfbb136f22aeeec,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2012-12-27T15:23:30+00:00,,8,8,3,True
+flask,b4fc4412e8bbdb359d1f5b9dd22a95326e73b896,Trung Ly,trungly@gmail.com,au_cf131abc55,2013-01-14T22:53:06+00:00,,1,1,1,False
+flask,17fc38c397aeea01165275f6811e34989f2ff00d,Kenneth Reitz,me@kennethreitz.com,au_0fe1704b90,2013-01-25T04:21:31+00:00,,17,5,1,True
+flask,1441e02256a169ded5e1bdeaa304b279de98d53a,Kenneth Reitz,me@kennethreitz.com,au_0fe1704b90,2013-05-03T17:12:00+00:00,,1,1,1,True
+flask,4c27f7a8c4bbe6621681178be716e6270067a3ad,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2013-05-23T12:59:10+00:00,,11,73,4,False
+flask,da747738e8f4a3baa34ea4c074ec81f6874b5235,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2013-05-30T20:39:22+00:00,,1,1,1,True
+flask,c502dfbbfbee49c15ce4a57f7d417b71a73a10b6,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2013-06-13T23:05:09+00:00,,28,2,3,False
+flask,c9337c044c9ba3bb7f92a14a0bc469c303865a62,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2013-06-13T23:24:27+00:00,,11,0,3,True
+flask,44e39ab0713566bd91363f19ed09921df5db0196,Serge S. Koval,serge.koval+github@gmail.com,au_ddb7b7fca5,2013-06-14T07:28:37+00:00,,30,1,2,False
+flask,b461c6eec2754401caaee4a9b94306c323582ef5,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2013-06-16T10:40:57+00:00,,1,1,1,True
+flask,c02c23ee303b9bea99eaf9c512721c28e83cea36,Daniel Neuhäuser,dasdasich@gmail.com,au_f172792405,2013-06-27T14:52:34+00:00,,17,1,6,True
+flask,5207c69064898f513c0b08110514f3fd39e5a4a5,Daniel Neuhäuser,dasdasich@gmail.com,au_f172792405,2013-09-03T17:47:00+00:00,,2,2,1,False
+flask,36d70d8789954e9e3e5512d1df2215119279a7c4,Daniel Neuhäuser,ich@danielneuhaeuser.de,au_45ab35c54e,2013-09-03T17:58:04+00:00,,2,2,1,True
+flask,fc85bf42ae8fcd6cc76c734d0871bb78ad2a8f06,rsyring,rsyring@gmail.com,au_1594d68bfb,2013-10-11T12:39:46+00:00,,28,10,1,False
+flask,9074bc46af69f168e059dc977f90bbeb6d250077,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-02-08T22:07:13+00:00,,16,6,2,False
+flask,75f2af7a6afdf620d7afdccee876b06f8c39373b,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-02-09T13:25:36+00:00,,6,3,1,False
+flask,82f99f42a829b0cc71df92d54e613ce888d805bb,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-02-09T13:35:38+00:00,,1,2,1,False
+flask,19baae3d3445344679b68436322de08b5babf9a1,Joe Friedl,stuff@joefriedl.net,au_22047e8764,2014-02-13T15:28:21+00:00,,1,1,1,False
+flask,0674ee875dba29b866e7cb8254dc6d3dd2d96aad,Daniel Neuhäuser,dasdasich@gmail.com,au_f172792405,2014-03-13T19:20:22+00:00,,49,0,2,True
+flask,a71b65cb151c2a455a481d073b571e1f4b0134bc,Daniel Neuhäuser,ich@danielneuhaeuser.de,au_45ab35c54e,2014-03-13T19:35:29+00:00,,1,1,1,True
+flask,db12a8f5e4285cda4e7440b6a4c015632cb2b345,max demian,mikar@gmx.de,au_0ad9fb2423,2014-03-15T13:45:37+00:00,,6,6,1,False
+flask,b2b531a36bab939f76df51b7ae88f87e60eea8f6,Andrew Plummer,plummer574@gmail.com,au_dfed77a5a4,2014-03-26T16:52:06+00:00,,5,8,1,False
+flask,a293b99b219c13ea94b33a2470a545e07c73b804,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-04-11T11:31:57+00:00,,2,2,1,False
+flask,01e831f08279d69f29984abf74c0eeaa12579915,Kenneth Reitz,me@kennethreitz.org,au_0fe1704b90,2014-04-14T23:02:52+00:00,,2,2,2,True
+flask,5935ee495c3e51d26fa2b33de09d532b310cd263,Mihir Singh,me@mihirsingh.com,au_178256e523,2014-04-16T21:39:11+00:00,,50,0,1,False
+flask,8a46eec4f89ccd93d1fab231a5cbccbae0352e57,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-04-21T15:51:52+00:00,,2,0,1,False
+flask,1b06c8a41119f8c93078e85f6474cb85d7e30b43,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-04-21T15:52:04+00:00,,30,1,2,False
+flask,7bb3271f1a5556b62efb0ccecf2b1c6bc293ce8b,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-04-28T11:27:07+00:00,,4,3,1,False
+flask,44b0aeb048c1019e3cdd42fd2bdf9c2c8ffb7429,Marc Schlaich,marc.schlaich@googlemail.com,au_43348be814,2014-04-29T12:34:21+00:00,,1,1,1,False
+flask,1f5927eee2288b4aaf508af5dc1f148aa2140d91,Shalabh Aggarwal,shalabh.aggarwal@openlabs.co.in,au_d36dcc55e5,2014-05-14T03:45:34+00:00,,1,1,1,False
+flask,fb5d6744889e834f759922e7c95b9f315384b264,David Branner,brannerchinese@gmail.com,au_2526f594ee,2014-05-30T16:48:49+00:00,,1,1,1,False
+flask,76456dc3b29ee816fac2bf937d973cb978336ed1,Kenneth Reitz,me@kennethreitz.org,au_0fe1704b90,2014-05-30T17:39:21+00:00,,1,1,1,True
+flask,b0f594efc9c6ae692b9b4732d40006b1d3c69d23,Kenneth Reitz,me@kennethreitz.org,au_0fe1704b90,2014-06-17T19:01:56+00:00,,8,1,1,True
+flask,22219f51e5a15836657bc5553fe90dac2054caef,Nico Revin,whois@nicorevin.ru,au_bf22fdbfad,2014-07-24T15:03:56+00:00,,48,48,18,False
+flask,221aaa56c9cfc968d51f6e4b1efdefe2276870ef,Daniel Neuhäuser,ich@danielneuhaeuser.de,au_45ab35c54e,2014-07-26T08:43:00+00:00,,1,1,1,True
+flask,84ad89ffa4390d3327b4d35983dbb4d84293b8e2,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2014-08-26T23:08:12+00:00,,68,21,9,False
+flask,0f8f6b5130419159709a976d66b133e4e298e17c,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-08-28T17:39:38+00:00,,1,1,1,True
+flask,ba82bac3d80400b5520cac7d0a8915414325bcf6,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-09-01T16:03:16+00:00,,161,168,1,False
+flask,7e8f1053bb07f4f73914b5784a87de6dcaea6bcb,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-09-03T18:21:47+00:00,,1,1,1,False
+flask,be42d5665e89c7fd57352c0e6b97355d6b3500f3,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-09-04T13:43:18+00:00,,278,253,2,False
+flask,4f5d3eab067f8821b2a69bfaa9be5ab1b04669b7,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-09-18T13:37:43+00:00,,2,2,2,True
+flask,0632d53f3debb653359d6da0d061a6eb760a2dff,Kevin Funk,k-funk@users.noreply.github.com,au_aa9e06b3f8,2014-09-19T22:22:37+00:00,,3,2,1,False
+flask,60fcc05c4705ccafa80fb997dd4e908e56894030,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-09-28T05:10:27+00:00,,11,11,1,True
+flask,709289037ae149444b18a59975cf9dc6e93cd05a,Augustus D'Souza,augiwan@users.noreply.github.com,au_ce787ce578,2014-10-18T07:44:04+00:00,,2,2,1,False
+flask,bd232e5c82cca0c4445b3fed1a460c0bb0a66082,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-10-21T17:11:54+00:00,,2,0,1,False
+flask,f88765d504ce2fa9bc3926c76910b11510522892,defuz,defuz.net@gmail.com,au_d4754b99f1,2014-10-26T15:28:12+00:00,,41,15,4,False
+flask,84efebd6be3809388160e8654d0fccc9ce0b2395,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2014-10-27T17:31:33+00:00,,26,28,19,True
+flask,871077c81c02ffa3a5e4ebb9786fe43dcc433c2d,Bruce Sutherland,bruces1@gmail.com,au_d9d5876163,2015-01-21T11:52:42+00:00,,3,3,1,False
+flask,d60e13436dbe144b603eed686adcdbfb0788ac9c,Christopher Bunn,b11.chris@gmail.com,au_f57274cae6,2015-01-29T02:04:43+00:00,,1,1,1,False
+flask,5fa76f6800fb81a621b63c42725c5502e2520302,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2015-02-05T21:13:14+00:00,,18,0,1,False
+flask,85b20f8d491ae02278e720c961024e837cc64b0e,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2015-02-06T17:06:16+00:00,,11,3,1,False
+flask,9d64ff420fdde3c6eaa6d573d41da3b2f587422c,Keyan Pishdadian,kpishdadian@gmail.com,au_5e0f78f9b8,2015-02-06T19:38:33+00:00,,69,0,3,False
+flask,6d2c076a3bfafc39eed12a5bca41067c60184c77,Chris Rebert,code@rebertia.com,au_6bfe0f4489,2015-02-06T21:11:23+00:00,,12,2,1,False
+flask,37217e85b80c389208cd3396c2cdc4b89bd46bcf,Keyan Pishdadian,kpishdadian@gmail.com,au_5e0f78f9b8,2015-02-11T20:22:07+00:00,,3,1,1,False
+flask,1479cf80f635164b06767454fdd9e5d37853b307,Keyan Pishdadian,kpishdadian@gmail.com,au_5e0f78f9b8,2015-02-12T18:06:45+00:00,,1,47,2,False
+flask,6fa1889afb62fb01e8413584aa7abc293245fcfc,Keyan Pishdadian,kpishdadian@gmail.com,au_5e0f78f9b8,2015-02-16T00:09:08+00:00,,1,4,1,False
+flask,7b080355f561333e4eea01f656f0e4b32dcc688c,Keyan Pishdadian,kpishdadian@gmail.com,au_5e0f78f9b8,2015-03-05T18:26:59+00:00,,3,4,1,False
+flask,ca547f0ec375a8a3e8c623cfa6b747d68e75a239,Adam Byrtek,adambyrtek@gmail.com,au_519b9b869e,2015-04-01T22:08:06+00:00,,88,12,2,False
+flask,5ebdd5dd7455ca4a4c8ba1aff727f40e77a11c08,Adam Byrtek,adambyrtek@gmail.com,au_519b9b869e,2015-04-12T22:34:03+00:00,,6,4,3,False
+flask,1b7fad37167095f4c1981ed7987254ff5c6de6c0,ning.xie,ning.xie@qunar.com,au_3bf188696b,2015-04-19T04:41:02+00:00,,3,3,1,False
+flask,e99fec26ab1e8b11d93a84ed0b74c3406b01494d,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2015-04-19T09:37:55+00:00,,3,3,1,True
+flask,d3987808521a7d4b0331e6b154499d99d1fc5ec7,Ford Hurley,ford.hurley@gmail.com,au_318ab41d6e,2015-05-01T16:11:55+00:00,,2,0,1,False
+flask,765f851a7c880fc654eada6aefb4ce7aa5b14525,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2015-07-16T10:01:25+00:00,,2,0,1,False
+flask,4a8f3eacbb94f4db2d85b96dc64df6ee476452db,wodim,neikokz@gmail.com,au_71117c58cd,2015-11-04T11:00:44+00:00,,1,1,1,False
+flask,102a33ca528f34bae0cbbfc60cb63d5e2dab7cf2,Jeff Widman,jeff@jeffwidman.com,au_814ffffd00,2015-12-30T09:04:24+00:00,,2,4,1,False
+flask,826d7475cdab43b85d79f99e8eae5dabb01baf7b,Aviv Cohn,avivcohn123@yahoo.com,au_eaa7299b14,2016-01-04T23:10:35+00:00,,10,8,1,False
+flask,adeedddbb53083add5f9e66041b072ad716a2aab,Ethan Rogers,erogers6264@gmail.com,au_862b0019ba,2016-03-11T17:06:00+00:00,,1,1,1,False
+flask,d3d8a4694a9c1601e213d6b5f27fab34615609b7,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2016-04-02T19:06:30+00:00,,65,22,4,False
+flask,db299c02a1e066469a542bd3fca64e7c237a6591,Adrian,adrian@planetcoding.net,au_a52f95cdfb,2016-06-02T21:27:41+00:00,,1,1,1,False
+flask,169a4e0c44dcf8414d7cc27d405e9afdcd29a53c,David Lord,davidism@gmail.com,au_b99511a0f8,2016-06-05T21:21:17+00:00,,17,15,1,False
+flask,0514ba2de1751de1b0c9a223c96f6a7145714e6a,Dave Barker,david@dbark.co.uk,au_a03a9c708b,2016-06-13T23:59:32+00:00,,2,0,1,False
+flask,146cba53e7be1d433ecae9999ae662b48921e520,Baptiste Fontaine,b@ptistefontaine.fr,au_d11becc477,2016-06-19T20:27:23+00:00,,3,3,1,False
+flask,1b764cff93696a75c6248b6f956426cbefa097bc,Kiss György,kissgyorgy@me.com,au_c1095b5a9b,2016-06-25T11:24:43+00:00,,11,12,1,False
+flask,2cc76628d288bf1d8817e0ae6b812551fc87faf9,Ionuț Ciocîrlan,jdxlark@gmail.com,au_c1c32d8139,2016-10-24T11:20:54+00:00,,1,1,1,False
+flask,fa087c89298e0c91abff45b3ee7033889d2dd5d7,Kyle Lawlor,wgwz@users.noreply.github.com,au_5dc72dab10,2016-10-30T13:34:49+00:00,,3,3,3,False
+flask,22c613b8c44b74f4756f1eceeedde99b31144a47,David Lord,davidism@gmail.com,au_b99511a0f8,2017-01-10T18:07:26+00:00,,9,5,4,True
+flask,de555c82cefcb8bd61ab928481b595882c899958,Markus Unterwaditzer,markus@unterwaditzer.net,au_994456d08b,2017-03-31T16:44:33+00:00,,24,1,3,True
+flask,aafb80c527eb5d6d361d7ba08258376d13679820,David Lord,davidism@gmail.com,au_b99511a0f8,2017-04-08T18:08:08+00:00,,2,0,1,False
+flask,f0c714a01bbba070dc0c7e034a2d174b2e904d16,David Lord,davidism@gmail.com,au_b99511a0f8,2017-04-14T16:22:12+00:00,,19,0,1,True
+flask,9569e8c9562fd6695d5ec83a5e33fa608d5d7166,David Lord,davidism@gmail.com,au_b99511a0f8,2017-04-21T15:31:11+00:00,,61,4,3,True
+flask,648344d4e8878e4aafcc5413f984b21b86173246,David Lord,davidism@gmail.com,au_b99511a0f8,2017-04-21T17:32:00+00:00,,24,22,2,False
+flask,c01ddc59b72658ec4efdce0f54c1df3f13dd03d7,David Lord,davidism@gmail.com,au_b99511a0f8,2017-05-12T05:32:00+00:00,,97,153,1,True
+flask,701faf0724d8aa18d7ed2907b63c143725dd3e7d,David Lord,davidism@gmail.com,au_b99511a0f8,2017-05-23T23:20:59+00:00,,7,3,2,True
+flask,89aaac7fe00f1d8fb2f326310bf813430fe0d3bb,David Lord,davidism@gmail.com,au_b99511a0f8,2017-05-24T00:14:23+00:00,,27,0,1,True
+flask,e26cc8f9043946e7c9259699af9486dfe2148a53,Kenneth Reitz,me@kennethreitz.org,au_0fe1704b90,2017-05-25T22:01:52+00:00,,2,17,2,False
+flask,abf54c8182b052db3173d50ba449b6ea9bd40b2b,David Lord,davidism@gmail.com,au_b99511a0f8,2017-05-29T17:29:06+00:00,,2,2,1,False
+flask,045dccaefbb2582c260e324aebaec425d355b725,David Lord,davidism@gmail.com,au_b99511a0f8,2017-05-30T02:08:25+00:00,,37,7,4,False
+flask,ca176cb903f9566be07e359791e364ce2fe0b1bc,David Lord,davidism@gmail.com,au_b99511a0f8,2017-06-02T13:36:13+00:00,,133,68,1,False
+flask,fa7e8d6073052adc5ba69702db4dec6571ef0bfd,David Lord,davidism@gmail.com,au_b99511a0f8,2017-06-04T19:26:21+00:00,,10,10,1,False
+flask,e9386a72738bfc77cbfbce6c648f8b638dd7b836,John Moutafis,jg2moutafis@gmail.com,au_106f5955de,2017-06-26T08:48:29+00:00,,0,12,1,False
+flask,5436dddf64f0103088c4ca212f16efa40c88766a,David Lord,davidism@gmail.com,au_b99511a0f8,2017-07-15T03:34:23+00:00,,81,58,3,False
+flask,241673fd153bad011c3fbbb41580450f39874cad,Igor Kasianov,kasianov.igor@jiji.ng,au_ad44338f8a,2017-07-27T11:44:23+00:00,,2,2,1,False
+flask,470112dd6e708a18eb4ec1daa10c4ea276620dbf,David Lord,davidism@gmail.com,au_b99511a0f8,2017-10-30T20:48:29+00:00,,10,11,1,True
+flask,d24bb9ee32357ac9cd122932ede32ca486431f0e,David Lord,davidism@gmail.com,au_b99511a0f8,2017-11-23T00:35:47+00:00,,1,1,1,True
+flask,1a2dc6f205003cd2307b33927b8628a3d97b7ce6,Armin Ronacher,armin.ronacher@active-4.com,au_2c229b7d0e,2017-11-24T23:18:10+00:00,,3,1,1,False
+flask,602c771327961ec28051b8fb60ba70e2091df565,Grey Li,withlihui@gmail.com,au_3615128267,2017-12-01T08:03:52+00:00,,2,3,1,False
+flask,9520fbdcb21a43e3c30225c6643e7dd2d4c4a692,Hsiaoming Yang,me@lepture.com,au_8dbff8d893,2017-12-02T08:09:28+00:00,,49,49,4,False
+flask,27a7171d42c878d5d9094c0117466e862ff91000,David Lord,davidism@gmail.com,au_b99511a0f8,2017-12-14T20:21:34+00:00,,8,1,1,True
+flask,3738f7ff99661fa0319ebe2d8228ad8c479fb46a,David Lord,davidism@gmail.com,au_b99511a0f8,2018-01-10T20:02:13+00:00,,58,39,2,False
+flask,5f42989ce31e90b8de9d733109c7e285de8237c7,David Lord,davidism@gmail.com,au_b99511a0f8,2018-02-28T14:50:49+00:00,,2,2,2,False
+flask,93698b509bc84754ce612b1def46dd0766739609,David Lord,davidism@gmail.com,au_b99511a0f8,2018-04-20T20:22:06+00:00,,18,0,1,False
+flask,a22d143f96ee3c7d14887e871b34a84683835a3f,wim glenn,wim.glenn@gmail.com,au_218b873144,2018-04-26T20:47:42+00:00,,1,0,1,False
+flask,0997e7c8d16c0cb0cb2a0fec72d56f45bc64d709,David Lord,davidism@gmail.com,au_b99511a0f8,2018-04-26T21:07:04+00:00,,0,1,1,False
+flask,78b56dbf2cc5834eb66ae7634241eaf9da99b04b,David Lord,davidism@gmail.com,au_b99511a0f8,2018-04-27T14:41:19+00:00,,0,1,1,False
+flask,ea316d232a00d6c66a48a13bf36bcb9885326a55,Hsiaoming Yang,me@lepture.com,au_8dbff8d893,2018-04-27T14:50:39+00:00,,1,1,1,True
+flask,6f84cf4e4b4ab71d950db28d1b0776e07a8726e1,David Lord,davidism@gmail.com,au_b99511a0f8,2018-04-29T21:27:05+00:00,,50,4,4,True
+flask,1c2a2cd0014693f1e1f894e498c2dc50dbb44f66,Daniel Opitz,daniel.opitz@mailbox.org,au_20ae7aa867,2018-05-03T00:01:49+00:00,,7,1,1,False
+flask,72011908b530e53761694cfd60a7d4426d96143d,David Lord,davidism@gmail.com,au_b99511a0f8,2018-05-09T03:11:47+00:00,,4,1,1,True
+flask,b2ec6a33a235dbd9f57bd6265ec54cfb675243f7,Hsiaoming Yang,me@lepture.com,au_8dbff8d893,2018-06-14T01:12:20+00:00,,1,1,1,True
+flask,aec0cdc0164454bb8e5bcc7a59b95370d6d8a1c0,Andrew Crouse,amcrouse@data-get.org,au_c221ece5f0,2018-11-12T20:20:07+00:00,,4,55,1,False
+flask,b85425ac1bc04bd6fc5c90192f9454395f95bd3a,xtreak,tir.karthi@gmail.com,au_33c61c4548,2018-12-31T08:22:36+00:00,,9,8,1,False
+flask,5e07e3a6ada63e322597dd1ca25fecff25d0ae8d,Emlyn Price,emlyn.je.price@gmail.com,au_baee3552e1,2019-01-04T22:12:53+00:00,,5,0,1,False
+flask,1096e226ccbae8135085322fb006a01836a19dcb,David Lord,davidism@gmail.com,au_b99511a0f8,2019-01-05T23:06:41+00:00,,56,132,4,True
+flask,4d37acad21b3877f4881daa55b808b809a391e84,David Lord,davidism@gmail.com,au_b99511a0f8,2019-01-05T23:44:53+00:00,,62,5,4,True
+flask,b78ebacca7500f625bf7ac48989073dc872a4418,David Lord,davidism@gmail.com,au_b99511a0f8,2019-01-06T14:26:07+00:00,,25,0,2,True
+flask,8a14c6d67d09d2a27c1d4685415d8ab0d6448561,David Lord,davidism@gmail.com,au_b99511a0f8,2019-01-06T15:52:03+00:00,,21,27,3,False
+flask,d23b160e6df5d13e7db7a5e53afab6db306efe3c,RyanSquared,vandor2012@gmail.com,au_bec132ab68,2019-02-12T17:58:18+00:00,,1,1,1,False
+flask,ac78da0bb02fc5c07c896a77d3fc2b32e7924407,Michael E. Karpeles,michael.karpeles@gmail.com,au_df97de16eb,2019-04-27T00:16:50+00:00,,0,1,1,False
+flask,4e272fc042cab5505c3c5ae796caa6b06f9dae9d,A Brooks,zab1000+github@gmail.com,au_d231fb6118,2019-05-14T20:08:00+00:00,,14,14,9,False
+flask,6f703a564c97b034eb0e98419595b7fa32d3562a,David Lord,davidism@gmail.com,au_b99511a0f8,2019-05-17T20:20:31+00:00,,14,22,3,False
+flask,52f9aa7ed6ceee6b416eab39a4f785d958245937,David Lord,davidism@gmail.com,au_b99511a0f8,2019-05-31T16:50:59+00:00,,19,5,3,True
+flask,24498afed5075583ecd5667b105b4a315a25051e,David Lord,davidism@gmail.com,au_b99511a0f8,2019-06-22T20:10:50+00:00,,68,281,6,False
+flask,31d3c7e71941c3a1800f5e31064c9862da473d86,David Lord,davidism@gmail.com,au_b99511a0f8,2019-06-23T22:43:47+00:00,,993,1453,88,True
+flask,6665c91e6fad7df5997c8f3ae2136049062c1b7f,David Lord,davidism@gmail.com,au_b99511a0f8,2019-07-02T00:42:51+00:00,,40,25,8,True
+flask,98a26cfb425aef527ce5ace06f3a8e7cac186a6a,Stéphane Wirtel,stephane@wirtel.be,au_04e2371405,2019-07-10T16:49:40+00:00,,1,1,1,False
+flask,c478e5d52f4985a9a58f1ac1d229b47e9f6fe24f,David Lord,davidism@gmail.com,au_b99511a0f8,2019-07-10T18:45:20+00:00,,12,2,3,False
+flask,b7f6fae9b34341b9be7742b86f6caffe07fc6f25,David Lord,davidism@gmail.com,au_b99511a0f8,2019-07-25T18:33:36+00:00,,1,12,1,True
+flask,4ed20657c61c3e64aba4652e1f053bae65ebc821,David Lord,davidism@gmail.com,au_b99511a0f8,2019-09-24T13:35:10+00:00,,65,135,15,False
+flask,af970bd20f2d5c1d36abcb1f300a531c436b5655,Kristin Faner,seeksort@gmail.com,au_c8b7eab518,2019-10-05T22:11:08+00:00,,2,2,1,False
+flask,a671e47921f6b3f1e6c24f34f23b83ed13fe63b6,David Lord,davidism@gmail.com,au_b99511a0f8,2019-11-18T21:46:00+00:00,,64,37,3,False
+flask,0586188f22a8a6de4cd9d5e13e116aa1ef594201,David Lord,davidism@gmail.com,au_b99511a0f8,2019-11-19T02:23:39+00:00,,1,1,1,True
+flask,a3e4395a42574386a15ef6ca1afa83ff9787608f,David Lord,davidism@gmail.com,au_b99511a0f8,2020-02-10T21:15:24+00:00,,3,2,2,True
+flask,c12d9f8b490c56fcba7ad793249ab14441c544d6,David Lord,davidism@gmail.com,au_b99511a0f8,2020-02-11T02:13:24+00:00,,3,2,1,True
+flask,57d628ca74513480908a63a6b66c1c8b1af896e8,David Lord,davidism@gmail.com,au_b99511a0f8,2020-04-04T16:25:54+00:00,,37,89,9,False
+flask,2ae740dd4903bbe5f3864384bcdf2ab2d4638bce,David Lord,davidism@gmail.com,au_b99511a0f8,2020-04-04T18:39:03+00:00,,227,245,35,False
+flask,b724832872ae4b4cd4b5f61c153eae39f1c3b213,Joshua Bronson,jab@users.noreply.github.com,au_34a786f0f8,2020-04-20T17:26:33+00:00,,22,1,3,False
+flask,0a3e91b782ce557498b3375067c134cfab2b5468,dependabot-preview[bot],27856297+dependabot-preview[bot]@users.noreply.github.com,au_bbc507a661,2020-07-02T08:21:01+00:00,,1,1,1,True
+flask,3f8ff0d181f0979a467676287f148afd8ee187d3,dependabot-preview[bot],27856297+dependabot-preview[bot]@users.noreply.github.com,au_bbc507a661,2020-07-27T08:31:10+00:00,,1,1,1,False
+flask,daf9ec790a14e556049df36904ebc86c45f85b7b,jackwardell,jackwardell@me.com,au_01eb9fed72,2020-07-28T13:23:00+00:00,,1,1,1,False
+flask,2db3c9a72e446eac980451ef688d87b4fd32cad4,David Lord,davidism@gmail.com,au_b99511a0f8,2020-07-28T14:59:19+00:00,,23,27,1,False
+flask,37551e6798aabefd549340a7d3840b7648b413c7,David Lord,davidism@gmail.com,au_b99511a0f8,2020-07-29T02:44:23+00:00,,0,13,2,True
+flask,1a6621ed840994b9600f12dde3bcb898c858889d,dependabot-preview[bot],27856297+dependabot-preview[bot]@users.noreply.github.com,au_bbc507a661,2020-08-10T08:09:48+00:00,,2,2,2,False
+flask,8ad9b41850a2d2d74d7702474d13e06e702256af,David Lord,davidism@gmail.com,au_b99511a0f8,2020-11-01T03:20:16+00:00,,412,380,2,True
+flask,055cdc2625c0cdf8cea87524f5c6bcf07f7e5005,David Lord,davidism@gmail.com,au_b99511a0f8,2021-01-29T19:29:36+00:00,,4,4,2,False
+flask,d1b36ced14f15747554594567f133b8fad28ceac,dependabot-preview[bot],27856297+dependabot-preview[bot]@users.noreply.github.com,au_bbc507a661,2021-02-02T03:35:58+00:00,,1,1,1,True
+flask,6e7869ec49a42c1d7964fb8a62eded25b0321970,dependabot-preview[bot],27856297+dependabot-preview[bot]@users.noreply.github.com,au_bbc507a661,2021-03-01T15:15:58+00:00,,1,1,1,False
+flask,ecb3450f19d3d817b4b857bb5831b309131b37e1,David Lord,davidism@gmail.com,au_b99511a0f8,2021-03-22T17:50:37+00:00,,1,1,1,True
+flask,8ab4967703c2f5c500174f46b672d80e32f55d85,David Lord,davidism@gmail.com,au_b99511a0f8,2021-04-15T22:58:24+00:00,,26,23,4,False
+flask,98fbb6a3a722b7e3b6fd7152a15f4f234651a821,David Lord,davidism@gmail.com,au_b99511a0f8,2021-05-01T12:08:44+00:00,,2,2,2,True
+flask,905e5c23e8c5f6362b38ec1b5526fe999f491229,David Lord,davidism@gmail.com,au_b99511a0f8,2021-05-11T21:56:25+00:00,,3,1,2,True
+flask,270eb2df2a1606383f50ff079a32240966b43fbc,Miguel Grinberg,miguel.grinberg@gmail.com,au_3a36510b3c,2021-05-27T23:01:48+00:00,,34,3,4,False
+flask,51196575479e34c3ea43612e1eb770db3aa5d114,Angeline,36949679+awijaya22@users.noreply.github.com,au_39a426b233,2021-06-07T14:09:58+00:00,,45,41,2,False
+flask,5261aeb7c7b4a4ace4427352e39cb78d9bb2fc5d,David Lord,davidism@gmail.com,au_b99511a0f8,2021-06-20T13:45:37+00:00,,7,6,1,True
+flask,28507154fa5fa6f4ec32b3e7d205a9a6fc8cf8de,Grey Li,withlihui@gmail.com,au_3615128267,2021-07-01T10:54:54+00:00,,9,7,4,True
+flask,7a3b8bbb897991a791ce51a870866648577054b9,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2021-08-01T08:04:22+00:00,,6,6,2,False
+flask,2305b056c3a3161c92ea61e6fceb67262766bc40,David Lord,davidism@gmail.com,au_b99511a0f8,2021-08-06T02:15:31+00:00,,17,4,1,False
+flask,c3f923d0e0aba3ed5b6013c5d022021e4ae059cf,David Lord,davidism@gmail.com,au_b99511a0f8,2021-08-06T02:17:52+00:00,,29,8,3,True
+flask,9c91bb3ce2965174bca5ae080a62912f964ebcd6,David Lord,davidism@gmail.com,au_b99511a0f8,2021-08-10T13:18:38+00:00,,1,1,1,True
+flask,e4373eba1cdd4b288b9d37e784bd26e0ca32056c,Grey Li,withlihui@gmail.com,au_3615128267,2021-09-01T08:39:47+00:00,,2,2,2,True
+flask,048709c8e7d4d3916193bd2c735ee93c073ab686,Grey Li,withlihui@gmail.com,au_3615128267,2021-09-01T08:40:46+00:00,,1,1,1,True
+flask,c58ff55e19f4098998d8af0bbe9e91235da58025,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2021-09-01T08:41:42+00:00,,2,2,2,False
+flask,1a40d9b9761b304150c3b82c656dbb0e425e8e2e,Seth Rutner,sprutner@gmail.com,au_35a465aecf,2021-09-21T22:44:39+00:00,,5,6,3,False
+flask,4346498c85848c53843b810537b83a8f6124c9d3,David Lord,davidism@gmail.com,au_b99511a0f8,2021-10-02T02:52:05+00:00,,1,1,1,True
+flask,303a1e6c411318a3e812ac65311c44aa332c00b2,David Lord,davidism@gmail.com,au_b99511a0f8,2021-11-01T19:40:52+00:00,,37,37,5,True
+flask,7a5aa570c09cb573b440c089d73a5f1e9cfcf179,David Lord,davidism@gmail.com,au_b99511a0f8,2021-11-05T16:18:35+00:00,,10,8,4,True
+flask,624ed4de72e144ceeb422c8bae1cafffd7edcc73,David Lord,davidism@gmail.com,au_b99511a0f8,2021-12-16T04:31:59+00:00,,1,1,1,True
+flask,2952e6a323e085d1547461b89184e2239090fe1a,David Lord,davidism@gmail.com,au_b99511a0f8,2021-12-22T23:43:28+00:00,,7,0,1,False
+flask,08ad8aabfea88c1c3367c1c1ba6b97aa40faf18c,Cameron Dahl,camnooten@gmail.com,au_e2bf6ab10a,2021-12-31T05:08:49+00:00,,0,12,1,False
+flask,751d85f3de3f726446bb12e4ddfae885a6645ba1,K900,me@0upti.me,au_365d4251b5,2022-01-17T16:11:24+00:00,,15,6,3,False
+flask,694eb84f414436fc88f2ef757aea8ed8360500f3,David Lord,davidism@gmail.com,au_b99511a0f8,2022-02-08T18:26:21+00:00,,2,2,1,False
+flask,702d973b1f55326526d764e3668900383ad8f4ef,David Lord,davidism@gmail.com,au_b99511a0f8,2022-02-14T19:34:37+00:00,,2,2,2,False
+flask,8122973f8a04976bd7f9104eee5d8d36c0d02038,David Lord,davidism@gmail.com,au_b99511a0f8,2022-03-01T16:49:14+00:00,,1,1,1,True
+flask,45fc77d9266cd8101b2ab1e0487053db27b57ec2,David Lord,davidism@gmail.com,au_b99511a0f8,2022-03-30T21:39:31+00:00,,10,1,2,True
+flask,9f4f559f5946306b190a0195baf2700851a9eb36,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2022-04-01T16:04:08+00:00,,1,1,1,False
+flask,587a49c1bfbe54deb8b0f3324f43c626e537c471,David Lord,davidism@gmail.com,au_b99511a0f8,2022-05-04T13:07:40+00:00,,1,3,1,True
+flask,410a324ec43ca2793a0413d3cd32ca45311e3ff5,Luis Palacios,60991609+moondial-pal@users.noreply.github.com,au_45947cb2f9,2022-05-10T05:22:16+00:00,,4,112,5,False
+flask,9e2e1de2fcf185ee9ebe9a546f830792403c9160,David Lord,davidism@gmail.com,au_b99511a0f8,2022-06-01T18:27:08+00:00,,118,116,11,True
+flask,abcb6c96777794da1142b0117f8c57f95cba65b7,hankhank10,m.a.hankinson@gmail.com,au_2a2b3e7d4d,2022-06-23T09:59:43+00:00,,2,2,1,False
+flask,3635583ce27f70a3d9efd1e2212d5efc1d256333,David Lord,davidism@gmail.com,au_b99511a0f8,2022-06-30T04:21:52+00:00,,9,7,3,True
+flask,e9d0000fc152108948144def06b2ac84524bffcc,pre-commit-ci[bot],66853113+pre-commit-ci[bot]@users.noreply.github.com,au_e50a0da423,2022-07-04T22:37:19+00:00,,4,4,1,False
+flask,363be75e8401350d4f1b131723991d382fce83c6,David Lord,davidism@gmail.com,au_b99511a0f8,2022-07-25T02:35:44+00:00,,194,218,1,False
+flask,4c08e3a2ba3d42fbee63577bceedfe325f51b81d,David Lord,davidism@gmail.com,au_b99511a0f8,2022-08-01T18:39:31+00:00,,22,39,3,False
+flask,43d2fff317aec64a000604a764b8ab2dc751c753,David Lord,davidism@gmail.com,au_b99511a0f8,2022-08-08T23:21:40+00:00,,2,2,2,False
+flask,a1c478bc93d3dc018a6e7a1ba3cf5409553c9df3,David Lord,davidism@gmail.com,au_b99511a0f8,2022-08-08T23:24:25+00:00,,2,2,2,True
+flask,b0b27785ae2a94bb41a9750ae9a0aaea8ae2dc35,Grey Li,withlihui@gmail.com,au_3615128267,2022-08-13T02:22:10+00:00,,1,1,1,True
+flask,00bdc2b448a10c690b159d778391fe23852cfc08,Kevin Kirsche,kevin.kirsche@one.verizon.com,au_bdf64842d1,2022-08-22T16:05:52+00:00,,0,1,1,False
+flask,55cdb420a02e6d58386f37c748794e05aec0f2d2,David Lord,davidism@gmail.com,au_b99511a0f8,2022-12-24T17:36:40+00:00,,2,2,1,True
+flask,7464e17c5e61a480b65ecff611cd7bb16f80266b,David Lord,davidism@gmail.com,au_b99511a0f8,2022-12-24T18:21:59+00:00,,41,35,16,True
+flask,3a35977d5fbcc424688d32154d250bc0bae918d6,David Lord,davidism@gmail.com,au_b99511a0f8,2023-01-19T14:35:15+00:00,,3,5,3,False
+flask,a6cd8f212e762b8f70e00f3341b27799c0fb657a,David Lord,davidism@gmail.com,au_b99511a0f8,2023-02-10T22:48:02+00:00,,172,2,3,False
+flask,704b68948f7bb94a3a4fa15e99243d4ed82081c5,David Lord,davidism@gmail.com,au_b99511a0f8,2023-02-23T16:59:37+00:00,,41,20,8,True
+flask,c67bfe551d016b15d0a2df89c985d8030387bf1e,lettow-humain,lettow@humain-labs.com,au_239e10746f,2023-03-17T10:58:49+00:00,,1,1,1,False
+flask,c24f8c8199f8ceda7a7cfb5e91773eba595f5b67,David Lord,davidism@gmail.com,au_b99511a0f8,2023-04-12T19:38:22+00:00,,34,125,5,False
+flask,87698a2d5d67bfd828e268f01884bcbbe33d2076,David Lord,davidism@gmail.com,au_b99511a0f8,2023-04-12T20:29:05+00:00,,1,1,1,True
+flask,2abb7513dc52e9d9f2c73dde91f3b89d8f9492e4,pgjones,philip.graham.jones@googlemail.com,au_2f41c28d6b,2023-05-14T15:09:25+00:00,,5,3,1,False
+flask,cb825687a592709f902f3d320d93987a0546fd28,David Lord,davidism@gmail.com,au_b99511a0f8,2023-07-01T16:24:20+00:00,,2,2,2,True
+flask,80ae10f402facf375be30eb62fdaf0d34d57a66d,David Lord,davidism@gmail.com,au_b99511a0f8,2023-08-16T20:30:18+00:00,,34,29,4,False
+flask,6a12b191f7058a179237b4b3dfc146e559777d9b,David Lord,davidism@gmail.com,au_b99511a0f8,2023-08-16T21:41:57+00:00,,7,1,2,False
+flask,14232513fd618be02e0ab4b223f3105fcdde3cfe,pgjones,philip.graham.jones@googlemail.com,au_2f41c28d6b,2023-09-16T15:01:21+00:00,,2,2,2,False
+flask,d61198941adcb191ddb591f08d7d912e40bde8bc,David Lord,davidism@gmail.com,au_b99511a0f8,2023-11-15T21:03:05+00:00,,10,2,3,True
+flask,089f6a1c50ea2b18287106ecd357522bab200510,David Lord,davidism@gmail.com,au_b99511a0f8,2023-12-04T22:26:30+00:00,,3,3,2,True
+flask,a4bada52d0c5442011665eb1ad4bdb61c06d28fe,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2024-02-01T15:31:35+00:00,,3,3,2,False
+flask,3207af8827d4162ef5841249c46fbb9da043c551,David Lord,davidism@gmail.com,au_b99511a0f8,2024-02-03T17:41:38+00:00,,7,1,2,False
+flask,d5e321b792cd6f3cd7b072d175f47eacbd5ee14f,David Lord,davidism@gmail.com,au_b99511a0f8,2024-02-03T21:12:15+00:00,,2,2,2,True
+flask,be508c618411d72281672980abb19b2150581943,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2024-04-07T18:04:59+00:00,,6,6,3,False
+flask,ccf125bf30102beedafb3ecef72376bfb6c90a4d,David Lord,davidism@gmail.com,au_b99511a0f8,2024-04-23T23:49:42+00:00,,1,1,1,False
+flask,e3535f99717bdf3882c0b48bff3e3eb244454e34,dependabot[bot],49699333+dependabot[bot]@users.noreply.github.com,au_79170e4743,2024-06-01T15:55:45+00:00,,3,3,2,False
+flask,a8956feba1e40105e7bc78fa62ce36c58d1c91e1,David Lord,davidism@gmail.com,au_b99511a0f8,2024-07-11T02:16:46+00:00,,81,53,4,True
+flask,7e5307030743b1f198da38c36f83fd279bad4529,David Lord,davidism@gmail.com,au_b99511a0f8,2024-08-24T00:20:31+00:00,,23,81,6,True
+flask,5e8cb740187c0561b36323dfc8510e58c3066838,David Lord,davidism@gmail.com,au_b99511a0f8,2024-10-24T20:29:34+00:00,,1,1,1,False
+flask,df201ed152b61c439ea1ace179f35b424594ba6c,David Lord,davidism@gmail.com,au_b99511a0f8,2024-11-01T23:44:17+00:00,,1,1,1,False
+flask,f49dbfd3e451006a485e81ebce030495131c4454,David Lord,davidism@gmail.com,au_b99511a0f8,2024-11-13T16:22:57+00:00,,7,5,1,False
+flask,165af0a090e229e94ccd93896efc15b9fe0488da,David Lord,davidism@gmail.com,au_b99511a0f8,2025-03-29T21:44:59+00:00,,64,58,10,False
+flask,315ebc11765ed3b9da8b5271602e89a403376c24,David Lord,davidism@gmail.com,au_b99511a0f8,2025-03-29T22:28:27+00:00,,14,13,1,True
+flask,bc143499cf1137a271a7cf75bdd3e16e43ede2f0,David Lord,davidism@gmail.com,au_b99511a0f8,2025-05-12T01:08:43+00:00,,1870,528,23,True
+flask,e7e53807766ef1470bce546716a675ded4b08597,David Lord,davidism@gmail.com,au_b99511a0f8,2025-05-13T15:10:30+00:00,,24,11,4,True
+flask,eca5fd1dfdc614c2df876cc32018a7d71f84ea82,David Lord,davidism@gmail.com,au_b99511a0f8,2026-01-25T00:50:54+00:00,,14,3,4,False
+flask,9b74a90dd3c47f792734823e8793ac36f38bc4dd,David Lord,davidism@gmail.com,au_b99511a0f8,2026-01-25T03:11:02+00:00,,4,5,4,False
+flask,d3b78fd18a8d9e224cb9ef58a23cec9b1ffc9ce9,David Lord,davidism@gmail.com,au_b99511a0f8,2026-02-06T21:22:54+00:00,,2,8,2,True
+flask,a29f88ce6f2f9843bd6fcbbfce1390a2071965d6,David Lord,davidism@gmail.com,au_b99511a0f8,2026-03-04T15:36:09+00:00,,55,8,4,False
+flask,548994ea0c61465574cbfdd636a894a692f54b94,David Lord,davidism@gmail.com,au_b99511a0f8,2026-07-30T17:05:04+00:00,,17,34,2,True
