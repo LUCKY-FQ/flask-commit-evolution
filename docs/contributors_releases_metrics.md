@@ -1,6 +1,6 @@
 # 贡献者结构与发布节奏指标（C 模块）
 
-本文件定义 `src/analyze/contributors.py` 与 `src/analyze/releases.py` 的输入、过滤规则、字段口径与复现命令，供 D（可视化）与 E（测试、报告）对齐使用。源表字段仍以 `docs/data_dictionary.md`（v1.0，2026-12-22 冻结）为准。
+本文件定义 `src/analyze/contributors.py` 与 `src/analyze/releases.py` 的输入、过滤规则、字段口径与复现命令，供 D（可视化）、E（测试）及 A（报告统稿）对齐使用。源表字段仍以 `docs/data_dictionary.md`（v1.0，2026-12-22 冻结）为准。
 
 ## 1. 输入与过滤规则
 

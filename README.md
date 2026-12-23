@@ -12,11 +12,11 @@
 
 | 代号 | 姓名 | 学号 | GitHub 账号 | 负责模块 | 代码目录 |
 |---|---|---|---|---|---|
-| A（组长） | 来思奇 | 20242081642 | [@LUCKY-FQ](https://github.com/LUCKY-FQ) | 数据采集与预处理、仓库整合 | `src/collect/`、`config/` |
+| A（组长） | 来思奇 | 20242081642 | [@LUCKY-FQ](https://github.com/LUCKY-FQ) | 数据采集与预处理、仓库整合、报告统稿 | `src/collect/`、`config/`、`report/` |
 | B | 陈旭阳 | 20242081551 | [@Madokamaes](https://github.com/Madokamaes) | 提交分类与时间趋势 | `src/analyze/classify.py`、`trends.py` |
 | C | 史家辉 | 20242081630 | [@fulatin](https://github.com/fulatin) | 贡献者结构与发布节奏 | `src/analyze/contributors.py`、`releases.py` |
 | D | 吴昊沅 | 20242081305 | [@chicm520](https://github.com/chicm520) | 可视化与图表生成 | `src/viz/`、`report/figures/` |
-| E | 赵昶欢 | 20242081270 | [@zch-r](https://github.com/zch-r) | 测试、复现与统稿 | `tests/`、`scripts/`、`.github/workflows/`、`report/` |
+| E | 赵昶欢 | 20242081270 | [@zch-r](https://github.com/zch-r) | 测试与复现 | `tests/`、`scripts/`、`.github/workflows/` |
 
 ## 仓库结构
 
@@ -31,7 +31,7 @@ scripts/                run_all.py、export_contributions.py、make_fixture_repo
 data/raw/               原始克隆（不入库）
 data/processed/         处理后数据与指标（脚本生成，不入库）
 data/sample/            小样本（入库，供测试与演示）
-report/                 报告源文件、figures/、tables/ 与贡献附录
+report/                 报告源文件、figures/、tables/ 与贡献附录（A 统稿）
 Makefile、requirements.txt、README.md  一键复现、锁定依赖与说明（E）
 ```
 
